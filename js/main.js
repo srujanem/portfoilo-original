@@ -138,6 +138,22 @@
       $$(".mobile-nav-link", mobileDrawer).forEach((link) => {
         link.addEventListener("click", closeDrawer);
       });
+
+      document.addEventListener("click", (e) => {
+        if (
+          mobileDrawer.classList.contains("is-open") &&
+          !mobileDrawer.contains(e.target) &&
+          !mobileBtn.contains(e.target)
+        ) {
+          closeDrawer();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && mobileDrawer.classList.contains("is-open")) {
+          closeDrawer();
+        }
+      });
     }
 
     function onScroll() {
@@ -677,6 +693,7 @@
       if (prefersReducedMotion()) return;
 
       card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
         const rect = card.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;

@@ -1743,16 +1743,108 @@
     grid-template-columns: 1fr;
   }
 
-  .badges-carousel {
-    grid-auto-columns: minmax(255px, 82vw);
+  .project-body {
+    padding: 18px;
   }
 
-  .testimonial-card {
-    width: 300px;
+  .project-actions {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    padding-left: 36px;
+  }
+
+  .timeline-card {
+    padding: 18px;
+  }
+
+  .badges-carousel {
+    grid-auto-columns: minmax(255px, 84vw);
+    gap: 14px;
+  }
+
+  .telemetry-card {
+    padding: 18px;
+  }
+
+  .telemetry-title {
+    font-size: 1.3rem;
+  }
+
+  .heatmap-scroll {
+    -webkit-overflow-scrolling: touch;
   }
 
   .dsa-layout {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    width: 100%;
+  }
+
+  .dsa-breakdown {
+    width: 100%;
+  }
+
+  .dsa-footer {
+    flex-wrap: wrap;
+  }
+
+  .testimonial-card {
+    width: 280px;
+    padding: 18px;
+  }
+
+  .articles-header {
+    flex-wrap: wrap;
+  }
+
+  .contact-card,
+  .contact-form {
+    padding: 20px;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom on focus */
+  .form-field input,
+  .form-field textarea {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .form-actions .btn--rocket {
+    width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    max-height: 92dvh;
+    padding: 20px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-footer-actions .btn {
+    width: 100%;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
   }
 }

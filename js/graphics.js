@@ -568,21 +568,28 @@ window.ORBIT_GRAPHICS = (function () {
       isDragging = true;
       lastPX = e.clientX;
       lastPY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+      // Avoid hijacking vertical page scroll on touchscreens
+      if (e.pointerType !== "touch") {
+        canvas.setPointerCapture(e.pointerId);
+      }
     });
 
     canvas.addEventListener("pointermove", (e) => {
       const rect = canvas.getBoundingClientRect();
-      hoverOffsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      hoverOffsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (e.pointerType !== "touch") {
+        hoverOffsetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        hoverOffsetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      }
 
       if (!isDragging) return;
       const dx = e.clientX - lastPX;
       const dy = e.clientY - lastPY;
       rotY += dx * 0.0085;
-      rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.0085));
+      if (e.pointerType !== "touch") {
+        rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.0085));
+        velX = dy * 0.0018;
+      }
       velY = dx * 0.0022;
-      velX = dy * 0.0018;
       lastPX = e.clientX;
       lastPY = e.clientY;
       if (prefersReducedMotion()) render(performance.now());
