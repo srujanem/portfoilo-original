@@ -455,12 +455,21 @@ window.ORBIT_GRAPHICS = (function () {
       ctx.arc(cx, cy, planetR * 1.12, 0, Math.PI * 2);
       ctx.fill();
 
-      // Crisp Fresnel atmospheric edge
-      ctx.strokeStyle = light ? "rgba(99, 68, 245, 0.45)" : "rgba(0, 224, 255, 0.42)";
-      ctx.lineWidth = 1.4;
+      // Crisp Fresnel atmospheric edge + outer holographic orbital halo
+      ctx.strokeStyle = light ? "rgba(91, 61, 245, 0.48)" : "rgba(0, 224, 255, 0.48)";
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.arc(cx, cy, planetR * 1.01, 0, Math.PI * 2);
       ctx.stroke();
+
+      ctx.save();
+      ctx.setLineDash([4, 7]);
+      ctx.strokeStyle = light ? "rgba(91, 61, 245, 0.22)" : "rgba(124, 92, 255, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, planetR * 1.18, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
 
       // 4. Transform & project geodesic vertices
       const projected = vertices.map(([vx, vy, vz]) => {

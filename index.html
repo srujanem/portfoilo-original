@@ -31,11 +31,11 @@
 
   <title>Srujan EM — Orbit Portfolio</title>
 
-  <!-- Typography: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Code) -->
+  <!-- Typography: Plus Jakarta Sans & Space Grotesk (Display), Inter (Body), JetBrains Mono (Code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -67,6 +67,10 @@
       </div>
     </div>
   </div>
+
+  <!-- Architectural Aurora & Precision Grid Backdrops -->
+  <div class="aurora-backdrop" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
 
   <!-- Fixed Background Cosmic Starfield & Nebula Canvas -->
   <canvas id="starfield-canvas" class="bg-canvas" aria-hidden="true"></canvas>
@@ -225,6 +229,24 @@
           </div>
 
           <div class="hero-socials" id="hero-socials"></div>
+
+          <!-- Executive Quick-Proof Credential Bar -->
+          <div class="hero-proof-bar">
+            <div class="proof-item">
+              <span class="proof-value">8.54 CGPA</span>
+              <span class="proof-label">B.E CSE @ MITE</span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div class="proof-item">
+              <span class="proof-value">NPTEL Elite</span>
+              <span class="proof-label">IIT Kharagpur • CV</span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div class="proof-item">
+              <span class="proof-value">State-Level</span>
+              <span class="proof-label">Long Jump Athlete</span>
+            </div>
+          </div>
         </div>
 
         <!-- Interactive 3D Planet Stage -->
@@ -268,9 +290,9 @@
           <h2 class="section-title" id="about-heading"></h2>
         </div>
 
-        <div class="about-grid">
-          <!-- Avatar Card with Animated Conic Orbital Ring -->
-          <div class="about-media reveal">
+        <div class="about-bento">
+          <!-- Left Profile Bento Card -->
+          <div class="about-profile-card glass-card reveal">
             <div class="avatar-orbit-wrap">
               <div class="avatar-ring" aria-hidden="true"></div>
               <div class="avatar-ring avatar-ring--outer" aria-hidden="true"></div>
@@ -280,39 +302,46 @@
                   src="assets/images/avatar.jpg"
                   alt="Portrait of Srujan EM"
                   loading="lazy"
-                  width="340"
-                  height="340"
+                  width="240"
+                  height="240"
                 />
               </div>
+            </div>
 
-              <div class="floating-badge floating-badge--top glass-card">
+            <div class="profile-card-meta">
+              <h3 class="profile-card-name">Srujan EM</h3>
+              <p class="profile-card-role mono">B.E CSE (3rd Year) • MITE</p>
+            </div>
+
+            <div class="profile-card-chips">
+              <div class="profile-chip">
                 <span class="badge-dot badge-dot--cyan"></span>
                 <div>
-                  <span class="floating-badge-label mono">BASE STATION</span>
+                  <span class="floating-badge-label mono">LOCATION</span>
                   <strong id="about-location">Sringeri, India</strong>
                 </div>
               </div>
-
-              <div class="floating-badge floating-badge--bottom glass-card">
+              <div class="profile-chip">
                 <span class="badge-dot badge-dot--pink"></span>
                 <div>
-                  <span class="floating-badge-label mono">MISSION FOCUS</span>
-                  <strong>AI/ML • Web • Athletics</strong>
+                  <span class="floating-badge-label mono">CORE FOCUS</span>
+                  <strong>AI/ML • Full-Stack • DSA</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Bio, Count-Up Stats, and Interests -->
-          <div class="about-content">
-            <div class="about-bio reveal" id="about-paragraphs"></div>
+          <!-- Right Bento Stack: Bio + Interests + 4 Metric Tiles -->
+          <div class="about-bento-right">
+            <div class="about-story-card glass-card reveal">
+              <div class="about-bio" id="about-paragraphs"></div>
+              <div class="interests-block">
+                <h3 class="mini-heading mono">BEYOND THE CODE</h3>
+                <div class="interests-list" id="about-interests"></div>
+              </div>
+            </div>
 
             <div class="stats-grid reveal" id="about-stats"></div>
-
-            <div class="interests-block reveal">
-              <h3 class="mini-heading mono">OFF THE KEYBOARD</h3>
-              <div class="interests-list" id="about-interests"></div>
-            </div>
           </div>
         </div>
       </div>
@@ -428,28 +457,14 @@
          ═══════════════════════════════════════════════════════════════════════ -->
     <section id="achievements" class="section achievements">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-header-row">
-            <div>
-              <span class="section-eyebrow mono" id="achievements-eyebrow">05 / ORBITAL HONORS &amp; TELEMETRY</span>
-              <h2 class="section-title" id="achievements-heading"></h2>
-              <p class="section-subtitle" id="achievements-subheading"></p>
-            </div>
-            <div class="carousel-controls" aria-label="Certifications carousel navigation">
-              <button id="badge-prev" class="icon-btn" type="button" aria-label="Previous badges">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
-              <button id="badge-next" class="icon-btn" type="button" aria-label="Next badges">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
-            </div>
-          </div>
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow mono" id="achievements-eyebrow">05 / ORBITAL HONORS &amp; TELEMETRY</span>
+          <h2 class="section-title" id="achievements-heading"></h2>
+          <p class="section-subtitle" id="achievements-subheading"></p>
         </div>
 
-        <!-- Achievements & Certifications Carousel -->
-        <div class="badges-carousel-wrap reveal">
-          <div class="badges-carousel" id="badges-carousel"></div>
-        </div>
+        <!-- Symmetrical 3-Column Honors & Certifications Grid -->
+        <div class="badges-grid reveal" id="badges-carousel"></div>
 
         <!-- Developer Telemetry Bento: GitHub Heatmap -->
         <div class="telemetry-grid telemetry-grid--single reveal" id="telemetry-grid">

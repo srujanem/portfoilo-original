@@ -634,25 +634,39 @@
         ? DATA.projects.items
         : DATA.projects.items.filter((proj) => proj.category === activeProjectCategory);
 
+    const getDomain = (url) => {
+      try {
+        return new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        return url;
+      }
+    };
+
     grid.innerHTML = list
       .map(
         (proj) => `
         <article class="project-card glass-card" data-project-id="${proj.id}" tabindex="0" role="button" aria-label="Open case study for ${proj.title}">
-          <div class="project-media">
-            <img src="${proj.image}" alt="${proj.title} interface showcase" loading="lazy" />
-            <div class="project-media-overlay">
-              <div class="project-top-badges">
-                <span class="project-cat-pill mono">${proj.category}</span>
-                ${proj.featured ? '<span class="project-cat-pill mono">★ Featured</span>' : ""}
-              </div>
-              <span class="project-metric-pill mono">${proj.metric}</span>
+          <div class="project-browser-bar">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="browser-dot browser-dot--r"></span>
+              <span class="browser-dot browser-dot--y"></span>
+              <span class="browser-dot browser-dot--g"></span>
             </div>
+            <div class="browser-url-pill mono">
+              <span class="browser-live-dot" aria-hidden="true"></span>
+              <span>${getDomain(proj.liveUrl)}</span>
+            </div>
+            <span class="browser-cat-tag mono">${proj.category}</span>
+          </div>
+
+          <div class="project-media">
+            <img src="${proj.image}" alt="${proj.title} live application interface" loading="lazy" />
           </div>
 
           <div class="project-body">
             <div class="project-title-row">
               <h3 class="project-title">${proj.title}</h3>
-              <span class="project-year mono">${proj.year}</span>
+              <span class="project-metric-pill mono">● ${proj.metric}</span>
             </div>
             <p class="project-pitch">${proj.pitch}</p>
             <div class="tech-tags">
@@ -660,11 +674,11 @@
             </div>
             <div class="project-actions">
               <div class="project-links">
-                <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link" data-stop-modal>
-                  ${ICONS.external}<span>Live Demo</span>
+                <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-btn-live" data-stop-modal>
+                  <span>Live Demo</span>${ICONS.external}
                 </a>
-                <a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link" data-stop-modal>
-                  ${ICONS.github}<span>GitHub</span>
+                <a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-btn-code" data-stop-modal>
+                  ${ICONS.github}<span>Source</span>
                 </a>
               </div>
               <span class="case-study-btn">Case Study →</span>
@@ -751,14 +765,17 @@
         <div class="timeline-item reveal">
           <div class="timeline-node" aria-hidden="true"></div>
           <article class="timeline-card glass-card">
-            <div class="timeline-meta">
-              <span class="timeline-period mono">${item.period}</span>
-              <span class="timeline-badge ${item.type === "education" ? "timeline-badge--edu" : ""} mono">${item.badge}</span>
+            <div class="timeline-head-grid">
+              <div>
+                <span class="timeline-period mono">${item.period}</span>
+                <h3 class="timeline-role">${item.role}</h3>
+                <p class="timeline-org"><strong>${item.organization}</strong></p>
+              </div>
+              <div class="timeline-score-pill">
+                <span class="timeline-score-value">${item.location.replace(/^(CGPA:|Percentage:)\s*/i, "")}</span>
+                <span class="timeline-score-tag mono">${item.location.toLowerCase().includes("cgpa") ? "Cumulative GPA" : "Board Score"}</span>
+              </div>
             </div>
-            <h3 class="timeline-role">${item.role}</h3>
-            <p class="timeline-org">
-              <strong>${item.organization}</strong> <span>• ${item.location}</span>
-            </p>
             <ul class="timeline-bullets">
               ${item.achievements.map((b) => `<li>${b}</li>`).join("")}
             </ul>
@@ -812,10 +829,10 @@
           ${
             b.credentialUrl
               ? `<a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer" class="badge-verify mono">
-                  <span>View Credential</span>
+                  <span>View Official Certificate</span>
                   ${ICONS.external}
                 </a>`
-              : ""
+              : `<span class="badge-verified-pill mono">★ Verified Athletic Honor</span>`
           }
         </article>`
       )
@@ -1543,6 +1560,22 @@
     });
   }
 
+  function initCardSpotlights() {
+    if (prefersReducedMotion()) return;
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        const card = e.target.closest(".glass-card");
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty("--spot-y", `${(e.clientY - rect.top).toFixed(1)}px`);
+      },
+      { passive: true }
+    );
+  }
+
   // ── BOOTSTRAP ──────────────────────────────────────────────────────────────
   document.addEventListener("DOMContentLoaded", () => {
     initPreloader();
@@ -1559,6 +1592,7 @@
     initAiAssistant();
     initNavigation();
     initCursor();
+    initCardSpotlights();
     observeReveals();
 
     if (window.ORBIT_GRAPHICS) {
