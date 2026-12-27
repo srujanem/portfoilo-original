@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Orbit — Interactive space-themed developer portfolio showcasing full-stack engineering, creative 3D graphics, projects, and writing."
+  />
+  <meta name="theme-color" content="#0A0E1A" />
+  <title>Alex Mercer — Orbit Developer Portfolio</title>
+
+  <!-- Typography: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237C5CFF'/%3E%3Cstop offset='100%25' stop-color='%2300E0FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0E1A'/%3E%3Ccircle cx='32' cy='32' r='12' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' fill='none' stroke='%2300E0FF' stroke-width='2.5' transform='rotate(-24 32 32)'/%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Preloader (< 1.2s) -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-orbit">
+        <span class="preloader-ring"></span>
+        <span class="preloader-ring preloader-ring--outer"></span>
+        <span class="preloader-core" id="preloader-initials">AM</span>
+      </div>
+      <div class="preloader-label mono">INITIALIZING ORBIT</div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Background Cosmic Starfield & Nebula Canvas -->
+  <canvas id="starfield-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Confetti Overlay Canvas (Triggered on Contact Form Launch) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Glowing Cursor (Desktop Pointer Devices Only) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand" aria-label="Go to top">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="6.5" fill="url(#brandGrad)" />
+            <ellipse
+              cx="18"
+              cy="18"
+              rx="15"
+              ry="6"
+              stroke="url(#brandGrad)"
+              stroke-width="1.8"
+              transform="rotate(-24 18 18)"
+            />
+            <circle cx="30" cy="12.5" r="2.2" fill="#FF6B9D" />
+            <defs>
+              <linearGradient id="brandGrad" x1="3" y1="3" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C5CFF" />
+                <stop offset="1" stop-color="#00E0FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text mono" id="nav-brand-name">ALEX.ORBIT</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#timeline" class="nav-link" data-section="timeline">Timeline</a>
+        <a href="#achievements" class="nav-link" data-section="achievements">Honors</a>
+        <a href="#writing" class="nav-link" data-section="writing">Writing</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle dark and light theme"
+          title="Switch theme"
+        >
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn--sm btn--primary nav-cta">Let's Talk</a>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link">01. About Me</a>
+        <a href="#skills" class="mobile-nav-link">02. Skills &amp; Orbit</a>
+        <a href="#projects" class="mobile-nav-link">03. Featured Projects</a>
+        <a href="#timeline" class="mobile-nav-link">04. Experience &amp; Education</a>
+        <a href="#achievements" class="mobile-nav-link">05. Achievements &amp; Stats</a>
+        <a href="#writing" class="mobile-nav-link">06. Testimonials &amp; Writing</a>
+        <a href="#contact" class="mobile-nav-link">07. Contact</a>
+        <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn btn--primary mobile-resume-btn">
+          View / Download Resume
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 1: HERO / LANDING
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="hero-availability">Available for opportunities</span>
+          </div>
+
+          <p class="hero-greeting mono">HELLO, UNIVERSE — I'M</p>
+
+          <h1 class="hero-title">
+            <span id="hero-first-name">Alex</span>
+            <span class="gradient-text" id="hero-last-name">Mercer</span>
+          </h1>
+
+          <div class="hero-typewriter-wrap">
+            <span class="typewriter-prefix mono">&gt;_</span>
+            <span id="typewriter-text" class="typewriter-text">Full-Stack Developer</span>
+            <span class="typewriter-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-tagline" id="hero-tagline"></p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn--primary btn--lg">
+              <span>View Work</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              id="hero-resume-btn"
+              href="resume.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--glass btn--lg"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" id="hero-socials"></div>
+        </div>
+
+        <!-- Interactive 3D Planet Stage -->
+        <div class="hero-visual">
+          <div class="planet-stage" id="planet-stage">
+            <div class="planet-aura" aria-hidden="true"></div>
+            <canvas
+              id="planet-canvas"
+              class="planet-canvas"
+              aria-label="Interactive 3D glowing wireframe planet with orbiting rings. Drag to spin."
+              role="img"
+            ></canvas>
+
+            <!-- HUD Telemetry Badges -->
+            <div class="hud-chip hud-chip--tl mono">
+              <span class="hud-pulse"></span>
+              <span>ORBIT ENGINE • 3D</span>
+            </div>
+            <div class="hud-chip hud-chip--br mono" id="hud-coordinates">12.97° N • 77.59° E</div>
+            <div class="hud-hint mono">Drag to spin • Double-click to pulse</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse">
+          <span class="scroll-wheel"></span>
+        </span>
+        <span class="scroll-text mono">SCROLL TO EXPLORE</span>
+      </a>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 2: ABOUT ME
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono" id="about-eyebrow">01 / ABOUT THE PILOT</span>
+          <h2 class="section-title" id="about-heading"></h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Avatar Card with Animated Conic Orbital Ring -->
+          <div class="about-media reveal">
+            <div class="avatar-orbit-wrap">
+              <div class="avatar-ring" aria-hidden="true"></div>
+              <div class="avatar-ring avatar-ring--outer" aria-hidden="true"></div>
+              <div class="avatar-frame">
+                <img
+                  id="about-avatar"
+                  src="assets/images/avatar.jpg"
+                  alt="Portrait of Alex Mercer"
+                  loading="lazy"
+                  width="340"
+                  height="340"
+                />
+              </div>
+
+              <div class="floating-badge floating-badge--top glass-card">
+                <span class="badge-dot badge-dot--cyan"></span>
+                <div>
+                  <span class="floating-badge-label mono">BASE STATION</span>
+                  <strong id="about-location">Bengaluru, India</strong>
+                </div>
+              </div>
+
+              <div class="floating-badge floating-badge--bottom glass-card">
+                <span class="badge-dot badge-dot--pink"></span>
+                <div>
+                  <span class="floating-badge-label mono">MISSION FOCUS</span>
+                  <strong>Web • AI • 3D UI</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bio, Count-Up Stats, and Interests -->
+          <div class="about-content">
+            <div class="about-bio reveal" id="about-paragraphs"></div>
+
+            <div class="stats-grid reveal" id="about-stats"></div>
+
+            <div class="interests-block reveal">
+              <h3 class="mini-heading mono">OFF THE KEYBOARD</h3>
+              <div class="interests-list" id="about-interests"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 3: SKILLS & TECH STACK (INTERACTIVE ORBIT)
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow mono" id="skills-eyebrow">02 / ORBITAL SKILL MATRIX</span>
+          <h2 class="section-title" id="skills-heading"></h2>
+          <p class="section-subtitle" id="skills-subheading"></p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-bar reveal" id="skills-filters" role="tablist" aria-label="Skill categories"></div>
+
+        <!-- Desktop Interactive Solar-System Orbit -->
+        <div class="orbit-showcase reveal" id="orbit-showcase">
+          <div class="orbit-arena" id="orbit-arena">
+            <!-- Concentric Visual Tracks -->
+            <div class="orbit-track orbit-track--1" data-ring="1"></div>
+            <div class="orbit-track orbit-track--2" data-ring="2"></div>
+            <div class="orbit-track orbit-track--3" data-ring="3"></div>
+
+            <!-- Central Inspector Core -->
+            <div class="orbit-core glass-card" id="orbit-core">
+              <span class="orbit-core-badge mono" id="orbit-core-category">TECH UNIVERSE</span>
+              <h3 class="orbit-core-title" id="orbit-core-name">18+ Core Tools</h3>
+              <p class="orbit-core-note" id="orbit-core-note">
+                Hover or click any orbiting skill planet to inspect stack depth.
+              </p>
+              <div class="orbit-core-meter" id="orbit-core-meter">
+                <div class="orbit-core-meter-bar">
+                  <div class="orbit-core-meter-fill" id="orbit-core-fill" style="width: 92%"></div>
+                </div>
+                <span class="mono" id="orbit-core-level">92%</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Planet Nodes Rendered Dynamically -->
+            <div class="orbit-nodes-layer" id="orbit-nodes-layer"></div>
+          </div>
+
+          <div class="orbit-legend mono">
+            <span><i class="legend-dot" style="background: var(--accent-cyan)"></i> Inner: Frontend</span>
+            <span><i class="legend-dot" style="background: var(--accent-primary)"></i> Middle: Backend &amp; Data</span>
+            <span><i class="legend-dot" style="background: var(--accent-pink)"></i> Outer: Cloud &amp; DevOps</span>
+          </div>
+        </div>
+
+        <!-- Categorized Skill Grid (Always accessible + primary view on mobile) -->
+        <div class="skills-grid reveal" id="skills-grid"></div>
+
+        <!-- Soft Skills Strip -->
+        <div class="soft-skills-section reveal" id="soft-skills-section">
+          <div class="soft-skills-header">
+            <h3 class="mini-heading mono">ENGINEERING &amp; COLLABORATION STRENGTHS</h3>
+          </div>
+          <div class="soft-skills-grid" id="soft-skills-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 4: FEATURED PROJECTS
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow mono" id="projects-eyebrow">03 / FEATURED MISSIONS</span>
+          <h2 class="section-title" id="projects-heading"></h2>
+          <p class="section-subtitle" id="projects-subheading"></p>
+        </div>
+
+        <div class="filter-bar reveal" id="project-filters" role="tablist" aria-label="Project categories"></div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 5: EXPERIENCE & EDUCATION TIMELINE
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="timeline" class="section timeline-section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow mono" id="timeline-eyebrow">04 / FLIGHT LOG</span>
+          <h2 class="section-title" id="timeline-heading"></h2>
+          <p class="section-subtitle" id="timeline-subheading"></p>
+        </div>
+
+        <div class="filter-bar reveal" id="timeline-filters" role="tablist" aria-label="Timeline filters">
+          <button class="filter-pill is-active" data-filter="all" type="button" role="tab" aria-selected="true">All Milestones</button>
+          <button class="filter-pill" data-filter="experience" type="button" role="tab" aria-selected="false">Experience</button>
+          <button class="filter-pill" data-filter="education" type="button" role="tab" aria-selected="false">Education</button>
+        </div>
+
+        <div class="timeline" id="timeline-container">
+          <!-- Vertical Glowing Beam That Draws On Scroll -->
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+          <div class="timeline-items" id="timeline-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 6: ACHIEVEMENTS, CERTIFICATIONS & CODING TELEMETRY
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="achievements" class="section achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-row">
+            <div>
+              <span class="section-eyebrow mono" id="achievements-eyebrow">05 / ORBITAL HONORS &amp; TELEMETRY</span>
+              <h2 class="section-title" id="achievements-heading"></h2>
+              <p class="section-subtitle" id="achievements-subheading"></p>
+            </div>
+            <div class="carousel-controls" aria-label="Certifications carousel navigation">
+              <button id="badge-prev" class="icon-btn" type="button" aria-label="Previous badges">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button id="badge-next" class="icon-btn" type="button" aria-label="Next badges">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements & Certifications Carousel -->
+        <div class="badges-carousel-wrap reveal">
+          <div class="badges-carousel" id="badges-carousel"></div>
+        </div>
+
+        <!-- Developer Telemetry Bento: GitHub Heatmap + Competitive Coding Card -->
+        <div class="telemetry-grid reveal">
+          <!-- GitHub Contribution Heatmap Card -->
+          <div class="glass-card telemetry-card telemetry-card--github">
+            <div class="telemetry-header">
+              <div>
+                <span class="mini-heading mono">GITHUB ACTIVITY MATRIX</span>
+                <h3 class="telemetry-title">
+                  <span id="gh-total-contrib">1,482</span>
+                  <span class="telemetry-title-sub">contributions in the last year</span>
+                </h3>
+              </div>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="mono telemetry-handle" id="gh-handle">
+                @alexmercer-dev ↗
+              </a>
+            </div>
+
+            <div class="heatmap-scroll">
+              <div class="heatmap-months mono" id="heatmap-months"></div>
+              <div class="heatmap-body">
+                <div class="heatmap-days mono" aria-hidden="true">
+                  <span>Mon</span>
+                  <span>Wed</span>
+                  <span>Fri</span>
+                </div>
+                <div class="heatmap-grid" id="heatmap-grid" role="img" aria-label="52-week GitHub contribution graph"></div>
+              </div>
+            </div>
+
+            <div class="heatmap-footer">
+              <div class="gh-mini-stats" id="gh-mini-stats"></div>
+              <div class="heatmap-legend mono">
+                <span>Less</span>
+                <i class="hm-cell hm-l0"></i>
+                <i class="hm-cell hm-l1"></i>
+                <i class="hm-cell hm-l2"></i>
+                <i class="hm-cell hm-l3"></i>
+                <i class="hm-cell hm-l4"></i>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competitive Coding / DSA Card -->
+          <div class="glass-card telemetry-card telemetry-card--dsa" id="dsa-stats-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 7: TESTIMONIALS & WRITING
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="writing" class="section writing">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-eyebrow mono">06 / SIGNALS &amp; TRANSMISSIONS</span>
+          <h2 class="section-title">What collaborators say &amp; latest writing.</h2>
+          <p class="section-subtitle">
+            Notes from teams I've shipped with and deep-dive engineering articles on UI craft and systems.
+          </p>
+        </div>
+      </div>
+
+      <!-- Full-bleed Smooth Auto-Scrolling Testimonials Marquee -->
+      <div class="marquee-shell reveal" aria-label="Testimonials">
+        <div class="marquee-track" id="testimonials-track"></div>
+      </div>
+
+      <!-- Featured Blog Posts -->
+      <div class="container articles-wrap">
+        <div class="articles-header reveal">
+          <h3 class="mini-heading mono">LATEST TECHNICAL ARTICLES</h3>
+          <span class="articles-hint mono">Click any article to read in-app</span>
+        </div>
+        <div class="articles-grid" id="articles-grid"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 8: CONTACT
+         ═══════════════════════════════════════════════════════════════════════ -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono" id="contact-eyebrow">07 / OPEN COMMS CHANNEL</span>
+          <h2 class="section-title" id="contact-heading"></h2>
+          <p class="section-subtitle" id="contact-subheading"></p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Info Panel -->
+          <div class="contact-info reveal">
+            <div class="glass-card contact-card">
+              <div class="contact-meta-row">
+                <div class="contact-meta-item">
+                  <span class="mini-heading mono">LOCATION</span>
+                  <strong id="contact-location">Bengaluru, India</strong>
+                </div>
+                <div class="contact-meta-item">
+                  <span class="mini-heading mono">LOCAL TIME</span>
+                  <strong class="mono" id="contact-local-time">--:-- --</strong>
+                </div>
+              </div>
+
+              <div class="email-copy-box">
+                <div>
+                  <span class="mini-heading mono">DIRECT FREQUENCY</span>
+                  <a href="mailto:alex.mercer.dev@example.com" class="contact-email-link" id="contact-email-text">
+                    alex.mercer.dev@example.com
+                  </a>
+                </div>
+                <button id="copy-email-btn" class="btn btn--glass btn--sm" type="button">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copy-email-label">Copy</span>
+                </button>
+              </div>
+
+              <div class="contact-socials-wrap">
+                <span class="mini-heading mono">CONNECT ACROSS THE NETWORK</span>
+                <div class="contact-socials-grid" id="contact-socials-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Glowing Interactive Form -->
+          <div class="contact-form-wrap reveal">
+            <form id="contact-form" class="glass-card contact-form" novalidate>
+              <div class="form-topic-wrap">
+                <span class="mini-heading mono">MISSION TYPE</span>
+                <div class="topic-pills" id="contact-topic-pills"></div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="input-name" class="form-label mono">YOUR NAME</label>
+                  <input
+                    id="input-name"
+                    name="name"
+                    type="text"
+                    placeholder="Ada Lovelace"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="error-name"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="input-email" class="form-label mono">EMAIL ADDRESS</label>
+                  <input
+                    id="input-email"
+                    name="email"
+                    type="email"
+                    placeholder="ada@analytical.engine"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="error-email"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="input-message" class="form-label mono">TRANSMISSION MESSAGE</label>
+                <textarea
+                  id="input-message"
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me about the product, timeline, or role you have in mind..."
+                  required
+                ></textarea>
+                <span class="field-error" id="error-message"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="launch-btn" class="btn btn--rocket btn--lg">
+                  <span class="btn-rocket-text">Launch Message</span>
+                  <span class="rocket-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </span>
+                </button>
+                <span class="form-note mono">Replies typically within 24h</span>
+              </div>
+
+              <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════
+       FOOTER WITH BACK-TO-TOP ROCKET
+       ═════════════════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text mono" id="footer-brand-name">ALEX.ORBIT</span>
+        <p class="footer-copy">
+          © <span id="footer-year">2026</span> <span id="footer-full-name">Alex Mercer</span>. Built with
+          <span class="heart" aria-label="love">♥</span> using HTML5, CSS3, Vanilla JS &amp; Canvas 3D.
+        </p>
+      </div>
+
+      <div class="footer-links mono">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.html" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+
+      <button
+        id="back-to-top"
+        class="back-to-top"
+        type="button"
+        aria-label="Launch back to top"
+        title="Back to top"
+      >
+        <svg class="btt-rocket" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+        </svg>
+        <span class="btt-flame" aria-hidden="true"></span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ═════════════════════════════════════════════════════════════════════════
+       MODAL: PROJECT CASE STUDY & ARTICLE READER
+       ═════════════════════════════════════════════════════════════════════════ -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div
+      id="modal-dialog"
+      class="modal-dialog glass-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <button id="modal-close" class="icon-btn modal-close" type="button" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Floating Tooltip for GitHub Heatmap -->
+  <div id="floating-tooltip" class="floating-tooltip mono" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (classic defer so file:// opening AND HTTP servers both work cleanly) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/graphics.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume — Alex Mercer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #6344f5;
+      --cyan: #0098c4;
+      --border: #e2e8f0;
+      --bg: #eef2fa;
+      --sheet: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
+
+    .btn--primary {
+      background: linear-gradient(135deg, #7c5cff, #00c4e6);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--sheet);
+      border-radius: 16px;
+      padding: 42px 48px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.15rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .contact-list {
+      text-align: right;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contact-list a { color: var(--ink); text-decoration: none; }
+    .contact-list a:hover { color: var(--accent); }
+
+    .section { margin-bottom: 22px; }
+
+    .section-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+
+    .summary { font-size: 0.92rem; color: var(--muted); }
+
+    .entry { margin-bottom: 14px; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title { font-weight: 700; font-size: 0.96rem; }
+    .entry-org { color: var(--muted); font-size: 0.88rem; }
+    .entry-date { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--muted); }
+
+    ul { padding-left: 18px; margin-top: 6px; }
+    li { font-size: 0.88rem; color: #334155; margin-bottom: 4px; }
+
+    .skills-rows { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
+    .skills-rows strong { color: var(--ink); }
+    .skills-rows span { color: var(--muted); }
+
+    .projects-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .proj-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .proj-item-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .proj-item strong { font-size: 0.9rem; }
+    .proj-metric { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--cyan); }
+    .proj-item p { font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .proj-stack { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--accent); }
+
+    @media (max-width: 680px) {
+      .sheet { padding: 26px 20px; }
+      .contact-list { text-align: left; }
+      .projects-list { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border-radius: 0; padding: 14px 18px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn">← Back to Orbit Portfolio</a>
+    <button type="button" class="btn btn--primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet" id="resume-root"></main>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      const D = window.PORTFOLIO_DATA;
+      if (!D) return;
+      document.title = `Resume — ${D.profile.fullName}`;
+
+      const byCategory = {};
+      D.skills.items.forEach((s) => {
+        if (!byCategory[s.category]) byCategory[s.category] = [];
+        byCategory[s.category].push(s.name);
+      });
+
+      const expItems = D.timeline.items.filter((i) => i.type === "experience");
+      const eduItems = D.timeline.items.filter((i) => i.type === "education");
+
+      document.getElementById("resume-root").innerHTML = `
+        <header class="header">
+          <div>
+            <h1>${D.profile.fullName}</h1>
+            <div class="role">${D.profile.role}</div>
+          </div>
+          <div class="contact-list">
+            <span>${D.profile.location}</span>
+            <a href="mailto:${D.profile.email}">${D.profile.email}</a>
+            <a href="${D.profile.website}">${D.profile.website}</a>
+            <span>${D.profile.socials.slice(0, 2).map((s) => `${s.name}: ${s.handle}`).join(" • ")}</span>
+          </div>
+        </header>
+
+        <section class="section">
+          <h2 class="section-title">Profile Summary</h2>
+          <p class="summary">${D.about.paragraphs.join(" ")}</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Technical Skills</h2>
+          <div class="skills-rows">
+            ${Object.entries(byCategory)
+              .map(([cat, names]) => `<div><strong>${cat}:</strong> <span>${names.join(", ")}</span></div>`)
+              .join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Experience</h2>
+          ${expItems
+            .map(
+              (item) => `
+              <div class="entry">
+                <div class="entry-head">
+                  <div>
+                    <span class="entry-title">${item.role}</span>
+                    <span class="entry-org"> — ${item.organization} (${item.location})</span>
+                  </div>
+                  <span class="entry-date">${item.period}</span>
+                </div>
+                <ul>${item.achievements.map((a) => `<li>${a}</li>`).join("")}</ul>
+              </div>`
+            )
+            .join("")}
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="projects-list">
+            ${D.projects.items
+              .slice(0, 4)
+              .map(
+                (p) => `
+                <div class="proj-item">
+                  <div class="proj-item-head">
+                    <strong>${p.title}</strong>
+                    <span class="proj-metric">${p.metric}</span>
+                  </div>
+                  <p>${p.pitch}</p>
+                  <div class="proj-stack">${p.stack.join(" · ")}</div>
+                </div>`
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Education</h2>
+          ${eduItems
+            .map(
+              (item) => `
+              <div class="entry">
+                <div class="entry-head">
+                  <div>
+                    <span class="entry-title">${item.role}</span>
+                    <span class="entry-org"> — ${item.organization} (${item.location})</span>
+                  </div>
+                  <span class="entry-date">${item.period}</span>
+                </div>
+                <ul>${item.achievements.map((a) => `<li>${a}</li>`).join("")}</ul>
+              </div>`
+            )
+            .join("")}
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Honors &amp; Certifications</h2>
+          <ul>
+            ${D.achievements.badges
+              .map((b) => `<li><strong>${b.title}</strong> — ${b.issuer} (${b.date}): ${b.detail}</li>`)
+              .join("")}
+          </ul>
+        </section>
+      `;
+    })();
+  </script>
+</body>
+</html>
