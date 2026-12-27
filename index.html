@@ -5,9 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta
     name="description"
-    content="Orbit — Interactive space-themed developer portfolio showcasing full-stack engineering, creative 3D graphics, projects, and writing."
+    content="Srujan EM — 3rd-year CS Student at MITE, AI/ML Prompt Builder, Web Developer, and State-Level Long Jump Athlete. Explore Smart Navigator, voice-check, skills, and verified certifications."
   />
   <meta name="theme-color" content="#0A0E1A" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Srujan EM — CS Student, AI/ML &amp; Web Portfolio" />
+  <meta
+    property="og:description"
+    content="Explore Smart Navigator (3D Indoor Positioning), voice-check (AI Voice Detection), NPTEL Elite Computer Vision certification, and core CS skills."
+  />
+  <meta property="og:image" content="assets/images/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Srujan EM — Orbit Portfolio" />
+  <meta
+    name="twitter:description"
+    content="3rd-year CS Student @ MITE • AI/ML Prompt Builder • Web Developer • State-Level Long Jump Athlete."
+  />
+  <meta name="twitter:image" content="assets/images/og-preview.jpg" />
+
   <title>Srujan EM — Orbit Portfolio</title>
 
   <!-- Typography: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Code) -->
@@ -691,6 +712,52 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <!-- Interactive "Ask Srujan's AI" Assistant Widget -->
+  <div class="ai-widget" id="ai-widget">
+    <div id="ai-chat-panel" class="ai-chat-panel glass-card" role="dialog" aria-label="Ask Srujan's AI Assistant" aria-hidden="true">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title-wrap">
+          <span class="ai-avatar-dot" aria-hidden="true">✦</span>
+          <div>
+            <strong class="ai-chat-title">Ask Srujan's AI</strong>
+            <span class="ai-chat-status mono">Instant Portfolio Assistant</span>
+          </div>
+        </div>
+        <button id="ai-chat-close" class="icon-btn ai-close-btn" type="button" aria-label="Close AI assistant">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="ai-chat-messages" class="ai-chat-messages" aria-live="polite"></div>
+
+      <div id="ai-quick-prompts" class="ai-quick-prompts"></div>
+
+      <form id="ai-chat-form" class="ai-chat-form">
+        <input
+          id="ai-chat-input"
+          type="text"
+          placeholder="Ask about projects, skills, CGPA, sports..."
+          autocomplete="off"
+          aria-label="Ask a question about Srujan"
+        />
+        <button type="submit" class="ai-send-btn" aria-label="Send question">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button id="ai-fab" class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-chat-panel">
+      <span class="ai-fab-spark" aria-hidden="true">✦</span>
+      <span class="ai-fab-label">Ask AI</span>
+    </button>
+  </div>
 
   <!-- Scripts (classic defer so file:// opening AND HTTP servers both work cleanly) -->
   <script defer src="js/data.js"></script>

@@ -930,6 +930,42 @@
 
     grid.innerHTML = "";
     grid.appendChild(frag);
+    syncLiveGithubStats(gh);
+  }
+
+  async function syncLiveGithubStats(gh) {
+    if (!gh || !gh.username) return;
+    try {
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}`, {
+          headers: { Accept: "application/vnd.github+json" }
+        }),
+        fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}/repos?per_page=100`, {
+          headers: { Accept: "application/vnd.github+json" }
+        })
+      ]);
+      if (!userRes.ok) return;
+      const userData = await userRes.json();
+      const publicRepos = typeof userData.public_repos === "number" ? userData.public_repos : gh.repositories;
+
+      let totalStars = gh.starsEarned;
+      if (reposRes.ok) {
+        const repos = await reposRes.json();
+        if (Array.isArray(repos)) {
+          totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+        }
+      }
+
+      const miniStats = [
+        `<div class="gh-mini-stat"><strong>${gh.totalContributions.toLocaleString()}</strong><span>Yearly Contributions</span></div>`,
+        `<div class="gh-mini-stat"><strong>${publicRepos}</strong><span>Public Repos (Live)</span></div>`,
+        `<div class="gh-mini-stat"><strong>${totalStars.toLocaleString()}</strong><span>Stars Earned</span></div>`
+      ];
+      const statsEl = $("#gh-mini-stats");
+      if (statsEl) statsEl.innerHTML = miniStats.join("");
+    } catch {
+      // Silently keep verified static defaults when offline or rate-limited
+    }
   }
 
   function renderDsaStats() {
@@ -1339,6 +1375,131 @@
     });
   }
 
+  // ── 13B. INTERACTIVE "ASK SRUJAN'S AI" PORTFOLIO ASSISTANT ────────────────
+  function initAiAssistant() {
+    const fab = $("#ai-fab");
+    const panel = $("#ai-chat-panel");
+    const closeBtn = $("#ai-chat-close");
+    const messagesEl = $("#ai-chat-messages");
+    const promptsEl = $("#ai-quick-prompts");
+    const form = $("#ai-chat-form");
+    const input = $("#ai-chat-input");
+    if (!fab || !panel || !messagesEl || !form || !input) return;
+
+    const quickPrompts = [
+      "Projects & live demos",
+      "Skills & CS stack",
+      "Education & CGPA",
+      "Certificates & Sports",
+      "How to contact?"
+    ];
+
+    function addMsg(html, sender) {
+      const div = document.createElement("div");
+      div.className = `ai-msg ai-msg--${sender}`;
+      if (sender === "user") div.textContent = html;
+      else div.innerHTML = html;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function buildReply(rawText) {
+      const q = rawText.toLowerCase();
+      const p = DATA.profile;
+
+      if (/(project|smart|navigator|voice|authguard|demo|work|built)/.test(q)) {
+        const list = DATA.projects.items
+          .map(
+            (proj) =>
+              `• <strong>${proj.title}</strong> — ${proj.pitch} (<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer">Live Demo</a> · <a href="${proj.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>)`
+          )
+          .join("<br><br>");
+        return `Here are ${p.firstName}'s featured live projects:<br><br>${list}`;
+      }
+
+      if (/(skill|tech|stack|c\+\+|java|python|sql|dbms|dsa|prompt|react|typescript|language)/.test(q)) {
+        const names = DATA.skills.items.map((s) => s.name).join(", ");
+        return `${p.firstName} works across <strong>${DATA.skills.items.length} core skills</strong>: ${names}. His primary focus is combining CS fundamentals (C/C++, Java, DSA, SQL) with <strong>AI/ML Prompting</strong> and modern web development.`;
+      }
+
+      if (/(edu|college|mite|cgpa|puc|10th|school|degree|score|percentage|grade|karkala|sringeri)/.test(q)) {
+        const edu = DATA.timeline.items
+          .map((e) => `• <strong>${e.role}</strong> — ${e.organization} (${e.location})`)
+          .join("<br>");
+        return `${p.firstName}'s academic track record:<br><br>${edu}`;
+      }
+
+      if (/(cert|nptel|award|achiev|sport|athlet|long jump|prize|vision|hobby|stamp)/.test(q)) {
+        const badges = DATA.achievements.badges
+          .map((b) => {
+            const link = b.credentialUrl
+              ? ` — <a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer">View</a>`
+              : "";
+            return `• <strong>${b.title}</strong> (${b.issuer})${link}`;
+          })
+          .join("<br>");
+        return `Highlights & achievements:<br><br>${badges}<br><br>Outside tech, ${p.firstName} is a <strong>State-Level Long Jump Athlete</strong> and enjoys <strong>Stamp Collection</strong>.`;
+      }
+
+      if (/(contact|email|hire|intern|linkedin|github|reach|message)/.test(q)) {
+        return `You can reach ${p.fullName} directly at <a href="mailto:${p.email}">${p.email}</a>, connect on <a href="${p.socials[1]?.url || "#"}" target="_blank" rel="noopener noreferrer">LinkedIn</a>, inspect code on <a href="${p.socials[0]?.url || "#"}" target="_blank" rel="noopener noreferrer">GitHub</a>, or use the <a href="#contact">Contact Form</a> below.`;
+      }
+
+      if (/(resume|cv|pdf|download)/.test(q)) {
+        return `You can view or save a clean PDF copy of ${p.firstName}'s resume here: <a href="${p.resumeUrl}" target="_blank" rel="noopener noreferrer">Open Printable Resume ↗</a>`;
+      }
+
+      if (/^(hi|hello|hey|yo|sup|greetings)\b/.test(q)) {
+        return `Hi there! I'm ${p.firstName}'s portfolio assistant. Ask me about his <strong>projects</strong>, <strong>skills</strong>, <strong>CGPA &amp; education</strong>, <strong>NPTEL certification</strong>, <strong>Long Jump athletics</strong>, or <strong>contact info</strong>.`;
+      }
+
+      return `${p.fullName} is a 3rd-year CS student at <strong>MITE (CGPA 8.54)</strong> from Sringeri, India who builds AI/ML &amp; web apps like <strong>Smart Navigator</strong> and <strong>voice-check</strong>. Try tapping one of the quick topics below to explore!`;
+    }
+
+    function handleQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      addMsg(clean, "user");
+      setTimeout(() => addMsg(buildReply(clean), "bot"), 180);
+    }
+
+    function setOpen(open) {
+      panel.classList.toggle("is-open", open);
+      panel.setAttribute("aria-hidden", String(!open));
+      fab.setAttribute("aria-expanded", String(open));
+      if (open) input.focus();
+    }
+
+    // Initial welcome message + quick prompt chips
+    addMsg(
+      `Hi! I'm <strong>${DATA.profile.firstName}'s AI Assistant</strong>. Ask me anything about his projects, skills, education, or achievements!`,
+      "bot"
+    );
+
+    if (promptsEl) {
+      promptsEl.innerHTML = quickPrompts
+        .map((q) => `<button type="button" class="ai-chip" data-ai-prompt="${q}">${q}</button>`)
+        .join("");
+      promptsEl.addEventListener("click", (e) => {
+        const chip = e.target.closest("[data-ai-prompt]");
+        if (chip) handleQuery(chip.dataset.aiPrompt);
+      });
+    }
+
+    fab.addEventListener("click", () => setOpen(!panel.classList.contains("is-open")));
+    closeBtn?.addEventListener("click", () => setOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && panel.classList.contains("is-open")) setOpen(false);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = input.value;
+      input.value = "";
+      handleQuery(val);
+    });
+  }
+
   // ── 14. SCROLL REVEAL OBSERVER ─────────────────────────────────────────────
   let revealObserver = null;
 
@@ -1395,6 +1556,7 @@
     renderTestimonialsAndArticles();
     initModal();
     initContact();
+    initAiAssistant();
     initNavigation();
     initCursor();
     observeReveals();
