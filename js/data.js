@@ -165,7 +165,7 @@ window.PORTFOLIO_DATA = {
         years: "2 yrs",
         orbitRing: 2,
         color: "#3178C6",
-        note: "Interactive SPAs and 3D spatial web interfaces such as Campus-Navigator."
+        note: "Interactive SPAs and spatial web interfaces such as Smart Navigator."
       },
       {
         id: "htmlcss",
@@ -247,29 +247,29 @@ window.PORTFOLIO_DATA = {
     categories: ["All", "Web", "AI"],
     items: [
       {
-        id: "campus-navigator",
-        title: "Campus-Navigator",
+        id: "smart-navigator",
+        title: "Smart Navigator",
         category: "Web",
         featured: true,
         year: "2026",
         pitch:
-          "Autonomous indoor campus navigation & 3D spatial twin powered by A* shortest-path routing and multimodal Agentic AI.",
+          "Photo-based indoor positioning & 3D architectural digital twin platform using DINOv2 visual geometry, signboard OCR, and A* turn-by-turn routing.",
         image: "assets/images/real-campus-navigator.jpg",
-        metric: "A* Routing + 3D Twin",
-        stack: ["React", "TypeScript", "Three.js", "A* Graph DSA", "Tailwind CSS", "Framer Motion"],
-        liveUrl: "demos/campus-navigator/",
-        githubUrl: "https://github.com/srujanem/Campus-Navigator",
+        metric: "Live on Vercel",
+        stack: ["TypeScript", "React", "Three.js 3D Twin", "DINOv2 Vision & OCR", "A* Routing", "Tailwind CSS"],
+        liveUrl: "https://smart-navigator-vert.vercel.app/",
+        githubUrl: "https://github.com/srujanem/smart-navigator",
         caseStudy: {
           problem:
-            "Students and visitors struggle to navigate multi-building university campuses and indoor floors where standard outdoor GPS fails.",
+            "GPS stops at the front door of large campuses and hospitals, while BLE beacons and QR stickers are expensive to install and maintain.",
           solution:
-            "Built an interactive indoor spatial twin featuring Student and Admin portals, dual walkable route calculation (Lift vs. Stairs) using the A* shortest-path graph algorithm, and multimodal AI guidance.",
+            "Built Smart Navigator, a zero-hardware indoor positioning platform that fuses DINOv2 visual geometry with signboard OCR on a single photo — launching interactive 3D glass architectural twins, street-view turn chevrons, and multi-language voice guidance.",
           role:
-            "Creator & Developer — architected the TypeScript/React + Three.js spatial UI, graph pathfinding flow, and multi-portal experience via AI-assisted engineering.",
+            "Creator & Developer — engineered the TypeScript/React + 3D Digital Twin frontend, Map Creator studio, and vision-assisted A* indoor routing pipeline, deployed live on Vercel.",
           highlights: [
-            "Computes and compares multiple walkable indoor routes (Lift vs. Stairs) with exact distance",
-            "Interactive Student Portal & Admin Operations dashboard across 4 buildings and 55 active nodes",
-            "Live interactive frontend hosted directly alongside this portfolio"
+            "Zero-hardware photo localization ('Snap one photo') powered by DINOv2 visual geometry & OCR",
+            "Interactive 3D Glass Architectural Twin with Cyber/Day/X-Ray modes and A* route visualization",
+            "Includes Map Creator & Admin Studio plus 5-language voice guidance — live at smart-navigator-vert.vercel.app"
           ]
         }
       },
@@ -318,7 +318,7 @@ window.PORTFOLIO_DATA = {
         badge: "B.E CSE",
         achievements: [
           "3rd-year undergraduate building strong foundations in Data Structures & Algorithms, DBMS/SQL, OOP in Java & C++, and Computer Vision.",
-          "Built and deployed practical AI & web projects including Campus-Navigator and voice-check.",
+          "Built and deployed practical AI & web projects including Smart Navigator and voice-check.",
           "Won 2nd Prize in 'Creative Minds: Modeling Mathematical Concepts' on International Mathematics Day 2025."
         ]
       },
