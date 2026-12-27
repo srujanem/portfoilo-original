@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/demos/campus-navigator/(.*)",
+      "destination": "/demos/campus-navigator/index.html"
+    }
+  ]
+}

@@ -16,13 +16,13 @@ window.PORTFOLIO_DATA = {
     brandName: "SRUJAN.ORBIT",
     role: "CS Student & AI/ML Enthusiast",
     typewriterRoles: [
-      "CS Student",
+      "CS Student @ MITE",
       "AI/ML Prompt Builder",
-      "Web Developer",
-      "State-Level Athlete"
+      "Full-Stack Web Builder",
+      "State-Level Long Jumper"
     ],
     tagline:
-      "Computer Science student building practical web apps and AI-powered tools through code and prompting — turning ideas into real-world software.",
+      "3rd-year Computer Science student building AI-powered web applications, indoor spatial navigation tools, and clean digital interfaces.",
     availability: "Open to internships & collaborations",
     location: "Sringeri, India",
     timezone: "Asia/Kolkata",
@@ -32,9 +32,8 @@ window.PORTFOLIO_DATA = {
     website: "https://github.com/srujanem",
     avatar: "assets/images/avatar.jpg",
     resumeUrl: "resume.html",
-    // Optional: Add your Formspree endpoint (e.g. "https://formspree.io/f/yourid")
-    // Leave empty to run the built-in interactive demo launch experience.
-    formEndpoint: "",
+    // Connected via FormSubmit AJAX directly to srujanem222@gmail.com
+    formEndpoint: "https://formsubmit.co/ajax/srujanem222@gmail.com",
     socials: [
       {
         name: "GitHub",
@@ -56,129 +55,185 @@ window.PORTFOLIO_DATA = {
     eyebrow: "01 / ABOUT THE PILOT",
     heading: "CS student building AI-powered ideas through code & prompting.",
     paragraphs: [
-      "I'm Srujan EM, a 3rd-year Computer Science & Engineering student from Sringeri, India with 3 years of coding experience. I enjoy building AI/ML models and applications through structured prompting to solve everyday problems.",
-      "Outside of academics and coding, I am a State-Level Athlete and an avid stamp collector — bringing the same discipline, curiosity, and focus to every project I build."
+      "I'm Srujan EM, a 3rd-year Computer Science & Engineering student at MITE (CGPA 8.54) from Sringeri, India with 3 years of coding experience. With a strong foundation in C/C++, Java, Data Structures & Algorithms, and SQL, I love building AI/ML-driven applications through structured prompting and modern web stacks.",
+      "Outside of coding, I am a State-Level Athlete in Long Jump and an avid stamp collector — bringing athletic discipline, curiosity, and focus to every engineering problem I tackle."
     ],
     highlights: [
       { label: "Years Coding", value: 3, suffix: "+" },
       { label: "Featured Projects", value: 2, suffix: "" },
-      { label: "Tech Learning", value: 2, suffix: "+" },
+      { label: "Core Skills", value: 11, suffix: "" },
       { label: "GitHub Contributions", value: 423, suffix: "" }
     ],
     interests: [
-      { icon: "🏃", label: "State-Level Athletics" },
+      { icon: "🏃", label: "State-Level Long Jump" },
       { icon: "📮", label: "Stamp Collection" },
       { icon: "🤖", label: "AI/ML Prompting" },
-      { icon: "💻", label: "Building Projects" }
+      { icon: "💻", label: "Building Web Apps" }
     ]
   },
 
   // ── 3. SKILLS & TECH STACK ─────────────────────────────────────────────────
   skills: {
     eyebrow: "02 / ORBITAL SKILL MATRIX",
-    heading: "Technologies & tools in my active orbit.",
+    heading: "Technologies & CS fundamentals in my orbit.",
     subheading:
-      "Hover over any orbiting node to inspect what I use and am learning, or filter by domain.",
-    categories: ["All", "AI & Prompting", "Frontend", "Backend", "Tools & DevOps", "Soft Skills"],
+      "Hover over any orbiting node to inspect what I work with across core CS, AI/ML, and web development.",
+    categories: [
+      "All",
+      "Programming & Core CS",
+      "AI & ML",
+      "Frontend",
+      "Database & Tools",
+      "Soft Skills"
+    ],
     items: [
+      // Ring 1 — Core Languages & DSA
+      {
+        id: "cpp",
+        name: "C / C++",
+        short: "C/C++",
+        category: "Programming & Core CS",
+        level: 85,
+        years: "3 yrs",
+        orbitRing: 1,
+        color: "#38BDF8",
+        note: "Core systems programming, memory fundamentals, and algorithmic problem solving."
+      },
+      {
+        id: "java",
+        name: "Java",
+        short: "Java",
+        category: "Programming & Core CS",
+        level: 82,
+        years: "2.5 yrs",
+        orbitRing: 1,
+        color: "#F97316",
+        note: "Object-oriented programming, modular application design, and academic projects."
+      },
+      {
+        id: "dsa",
+        name: "Data Structures & Algorithms",
+        short: "DSA",
+        category: "Programming & Core CS",
+        level: 84,
+        years: "2.5 yrs",
+        orbitRing: 1,
+        color: "#22D3A8",
+        note: "Graph search (A*), trees, hashing, recursion, and time/space complexity analysis."
+      },
       {
         id: "prompting",
         name: "AI / ML Prompting",
         short: "Prompt",
-        category: "AI & Prompting",
-        level: 88,
+        category: "AI & ML",
+        level: 90,
         years: "2 yrs",
         orbitRing: 1,
         color: "#A78BFA",
-        note: "Designing structured prompts, guiding AI/ML models, and building AI-assisted workflows."
+        note: "Designing structured prompts, guiding AI/ML models, and building agentic workflows."
       },
-      {
-        id: "typescript",
-        name: "TypeScript",
-        short: "TS",
-        category: "Frontend",
-        level: 78,
-        years: "2 yrs",
-        orbitRing: 1,
-        color: "#3178C6",
-        note: "Used to build interactive web projects such as Campus-Navigator."
-      },
-      {
-        id: "html",
-        name: "HTML5",
-        short: "HTML",
-        category: "Frontend",
-        level: 85,
-        years: "3 yrs",
-        orbitRing: 1,
-        color: "#E34F26",
-        note: "Semantic page structure and clean web interfaces for tools like voice-check."
-      },
-      {
-        id: "css",
-        name: "CSS3",
-        short: "CSS",
-        category: "Frontend",
-        level: 82,
-        years: "3 yrs",
-        orbitRing: 2,
-        color: "#38BDF8",
-        note: "Responsive styling, layouts, and modern UI polish for web projects."
-      },
+
+      // Ring 2 — AI & Frontend Web
       {
         id: "python",
         name: "Python",
         short: "Python",
-        category: "Backend",
-        level: 80,
+        category: "AI & ML",
+        level: 82,
         years: "2 yrs",
         orbitRing: 2,
         color: "#FFD43B",
-        note: "Used for AI/ML experiments and backend scripting."
+        note: "AI/ML scripting, Flask backend APIs, and computer vision experimentation."
+      },
+      {
+        id: "cv",
+        name: "Computer Vision",
+        short: "Vision",
+        category: "AI & ML",
+        level: 78,
+        years: "1 yr",
+        orbitRing: 2,
+        color: "#FF6B9D",
+        note: "NPTEL Elite certified (IIT Kharagpur) in image processing and visual recognition."
+      },
+      {
+        id: "typescript",
+        name: "TypeScript & React",
+        short: "TS",
+        category: "Frontend",
+        level: 80,
+        years: "2 yrs",
+        orbitRing: 2,
+        color: "#3178C6",
+        note: "Interactive SPAs and 3D spatial web interfaces such as Campus-Navigator."
+      },
+      {
+        id: "htmlcss",
+        name: "HTML5 & CSS3",
+        short: "Web",
+        category: "Frontend",
+        level: 86,
+        years: "3 yrs",
+        orbitRing: 2,
+        color: "#E34F26",
+        note: "Semantic markup, responsive layouts, and modern dark-mode interfaces."
+      },
+
+      // Ring 3 — Database & Developer Tools
+      {
+        id: "sql",
+        name: "SQL / DBMS",
+        short: "SQL",
+        category: "Database & Tools",
+        level: 83,
+        years: "2 yrs",
+        orbitRing: 3,
+        color: "#60A5FA",
+        note: "Relational schema design, joins, normalization, and structured query writing."
       },
       {
         id: "git",
         name: "Git & GitHub",
         short: "Git",
-        category: "Tools & DevOps",
-        level: 84,
+        category: "Database & Tools",
+        level: 85,
         years: "3 yrs",
         orbitRing: 3,
         color: "#F05032",
-        note: "Version control, project collaboration, and maintaining public repositories."
+        note: "Version control, branching workflows, and open-source project hosting."
       },
       {
         id: "latex",
         name: "LaTeX (TeX)",
         short: "TeX",
-        category: "Tools & DevOps",
-        level: 74,
+        category: "Database & Tools",
+        level: 75,
         years: "1 yr",
         orbitRing: 3,
         color: "#00E0FF",
-        note: "Academic documentation and structured project reports."
+        note: "Technical documentation and clean academic report typesetting."
       }
     ],
     softSkills: [
       {
         name: "AI-Assisted Problem Solving",
         level: 90,
-        desc: "Breaking down real-world ideas into clear prompts and iterative prototypes."
+        desc: "Breaking down real-world ideas into clear prompts, algorithms, and working prototypes."
       },
       {
-        name: "Discipline & Focus",
-        level: 92,
-        desc: "Built through state-level athletics training and carried into engineering work."
+        name: "Athletic Discipline & Grit",
+        level: 94,
+        desc: "Honed as a State-Level Long Jump athlete — consistent effort and composure under pressure."
       },
       {
         name: "Fast Learning",
         level: 88,
-        desc: "Picking up new tools and concepts quickly through hands-on projects."
+        desc: "Picking up new languages, CS concepts, and frameworks quickly through hands-on builds."
       },
       {
-        name: "Collaboration",
-        level: 85,
-        desc: "Sharing code on GitHub and working smoothly with teammates on student projects."
+        name: "Team Collaboration",
+        level: 86,
+        desc: "Sharing clean repositories on GitHub and collaborating effectively on college projects."
       }
     ]
   },
@@ -186,9 +241,9 @@ window.PORTFOLIO_DATA = {
   // ── 4. FEATURED PROJECTS ───────────────────────────────────────────────────
   projects: {
     eyebrow: "03 / FEATURED MISSIONS",
-    heading: "Selected projects.",
+    heading: "Selected projects & live deployments.",
     subheading:
-      "Click either card to inspect the Problem → Solution → Role breakdown and explore the source code on GitHub.",
+      "Both projects are deployed live with real UI screenshots — click any card for the full Problem → Solution → Role case study.",
     categories: ["All", "Web", "AI"],
     items: [
       {
@@ -198,50 +253,50 @@ window.PORTFOLIO_DATA = {
         featured: true,
         year: "2026",
         pitch:
-          "Interactive campus navigation web app built with TypeScript to help students and visitors easily find buildings, departments, and key locations.",
-        image: "assets/images/project-orbit-docs.jpg",
-        metric: "TypeScript Web App",
-        stack: ["TypeScript", "HTML5", "CSS3", "Git"],
-        liveUrl: "https://github.com/srujanem/Campus-Navigator",
+          "Autonomous indoor campus navigation & 3D spatial twin powered by A* shortest-path routing and multimodal Agentic AI.",
+        image: "assets/images/real-campus-navigator.jpg",
+        metric: "A* Routing + 3D Twin",
+        stack: ["React", "TypeScript", "Three.js", "A* Graph DSA", "Tailwind CSS", "Framer Motion"],
+        liveUrl: "demos/campus-navigator/",
         githubUrl: "https://github.com/srujanem/Campus-Navigator",
         caseStudy: {
           problem:
-            "New students and visitors often struggle to locate specific buildings, labs, and departments across a large campus.",
+            "Students and visitors struggle to navigate multi-building university campuses and indoor floors where standard outdoor GPS fails.",
           solution:
-            "Built a clean, browser-based navigation app in TypeScript that organizes campus locations clearly so users can find their way quickly.",
+            "Built an interactive indoor spatial twin featuring Student and Admin portals, dual walkable route calculation (Lift vs. Stairs) using the A* shortest-path graph algorithm, and multimodal AI guidance.",
           role:
-            "Creator & Developer — planned the app structure, built the interface, and published the repository on GitHub.",
+            "Creator & Developer — architected the TypeScript/React + Three.js spatial UI, graph pathfinding flow, and multi-portal experience via AI-assisted engineering.",
           highlights: [
-            "Clean TypeScript codebase focused on easy campus discovery",
-            "Simple, student-friendly interface designed for quick lookups",
-            "Open-source repository hosted at github.com/srujanem/Campus-Navigator"
+            "Computes and compares multiple walkable indoor routes (Lift vs. Stairs) with exact distance",
+            "Interactive Student Portal & Admin Operations dashboard across 4 buildings and 55 active nodes",
+            "Live interactive frontend hosted directly alongside this portfolio"
           ]
         }
       },
       {
         id: "voice-check",
-        title: "voice-check",
+        title: "voice-check (AuthGuard)",
         category: "AI",
         featured: true,
         year: "2026",
         pitch:
-          "AI audio detection web app that distinguishes between AI-generated voices and real human voices.",
-        image: "assets/images/project-synthwave.jpg",
-        metric: "AI vs Human Audio",
-        stack: ["AI/ML Prompting", "HTML5", "CSS3", "Git"],
-        liveUrl: "https://github.com/srujanem/voice-check",
+          "AI voice and synthetic media detection web platform designed to distinguish AI-generated voice clones from real human voices.",
+        image: "assets/images/real-voice-check.jpg",
+        metric: "Live on Vercel",
+        stack: ["AI/ML Prompting", "Python", "Flask", "HTML5", "CSS3", "JavaScript"],
+        liveUrl: "https://voicecheck-swart.vercel.app",
         githubUrl: "https://github.com/srujanem/voice-check",
         caseStudy: {
           problem:
-            "As synthetic AI voices become more realistic, it is increasingly difficult for everyday users to tell whether an audio clip is human or AI-generated.",
+            "Rapid advances in synthetic voice cloning make it difficult for everyday users to verify whether an audio clip or media sample is genuinely human or AI-generated.",
           solution:
-            "Created voice-check, a lightweight web project aimed at helping users distinguish between AI voices and human voices.",
+            "Built VoiceCheck (AuthGuard), a web-based forensic verification interface supporting audio drops, quick AI vs. human sample testing, and Python/Flask ML analysis endpoints.",
           role:
-            "Creator & Developer — guided the concept and build workflow with AI/ML prompting and published the project on GitHub.",
+            "Creator & Developer — designed the responsive forensic scanner UI through AI/ML prompting, wired media analysis workflows, and deployed the live app on Vercel.",
           highlights: [
-            "Focused on practical AI vs. human voice differentiation",
-            "Lightweight web-based interface built with HTML & CSS",
-            "Open-source repository hosted at github.com/srujanem/voice-check"
+            "Drag-and-drop scanner interface with built-in AI Voice & synthetic media quick samples",
+            "Clean, zero-bloat HTML/CSS/JS frontend paired with a Python/Flask backend architecture",
+            "Deployed live at voicecheck-swart.vercel.app"
           ]
         }
       }
@@ -251,8 +306,8 @@ window.PORTFOLIO_DATA = {
   // ── 5. EDUCATION TIMELINE ──────────────────────────────────────────────────
   timeline: {
     eyebrow: "04 / FLIGHT LOG",
-    heading: "Education & learning journey.",
-    subheading: "The academic path shaping my Computer Science and AI journey.",
+    heading: "Education & academic track record.",
+    subheading: "Consistent academic excellence from school through Computer Science engineering.",
     items: [
       {
         type: "education",
@@ -260,34 +315,34 @@ window.PORTFOLIO_DATA = {
         role: "B.E in Computer Science & Engineering",
         organization: "Mangalore Institute of Technology and Engineering (MITE)",
         location: "CGPA: 8.54 / 10.0",
-        badge: "Education",
+        badge: "B.E CSE",
         achievements: [
-          "Currently in 3rd year, focusing on Computer Science fundamentals, web technologies, and AI/ML prompting.",
-          "Built practical student projects including Campus-Navigator and voice-check hosted on GitHub.",
-          "Secured 2nd prize in 'Creative Minds: Modeling Mathematical Concepts' on International Mathematics Day 2025."
+          "3rd-year undergraduate building strong foundations in Data Structures & Algorithms, DBMS/SQL, OOP in Java & C++, and Computer Vision.",
+          "Built and deployed practical AI & web projects including Campus-Navigator and voice-check.",
+          "Won 2nd Prize in 'Creative Minds: Modeling Mathematical Concepts' on International Mathematics Day 2025."
         ]
       },
       {
         type: "education",
-        period: "Pre-University (PUC)",
-        role: "Pre-University Course (PUC / 12th)",
-        organization: "State Board",
+        period: "Pre-University (PUC / 12th)",
+        role: "Pre-University Course (Science)",
+        organization: "Creative PU College, Karkala",
         location: "Percentage: 93.16%",
-        badge: "Education",
+        badge: "PUC • 93.16%",
         achievements: [
-          "Completed Pre-University Course with a strong score of 93.16%.",
-          "Built a solid foundation in mathematics, physics, and analytical problem-solving."
+          "Graduated with distinction scoring 93.16% in the Karnataka Pre-University Board examinations.",
+          "Developed strong analytical skills across Mathematics, Physics, and Computer Science."
         ]
       },
       {
         type: "education",
-        period: "10th Standard",
-        role: "10th Standard (State Board / SSLC)",
-        organization: "State Board",
+        period: "10th Standard (SSLC)",
+        role: "Secondary School Leaving Certificate (10th State Board)",
+        organization: "Jnana Bharathi Vidya Kendra, Sringeri",
         location: "Percentage: 95.36%",
-        badge: "Education",
+        badge: "10th • 95.36%",
         achievements: [
-          "Graduated 10th State Board with distinction, scoring 95.36%."
+          "Graduated with top honors scoring 95.36% in the Karnataka State Board SSLC examinations."
         ]
       }
     ]
@@ -297,7 +352,7 @@ window.PORTFOLIO_DATA = {
   achievements: {
     eyebrow: "05 / ORBITAL HONORS & TELEMETRY",
     heading: "Certifications, achievements & GitHub activity.",
-    subheading: "Verified certifications, competition awards, athletics, and GitHub contributions.",
+    subheading: "Click 'View Credential' on my certificates to inspect the verified documents directly.",
     badges: [
       {
         title: "Computer Vision — NPTEL Elite",
@@ -306,8 +361,8 @@ window.PORTFOLIO_DATA = {
         icon: "sparkles",
         accent: "#7C5CFF",
         detail:
-          "12-week Elite course • Consolidated score: 60% (Assignments: 22.81/25, Proctored Exam: 36.75/75) • Roll No: NPTEL26CS158S1074200642.",
-        credentialUrl: "https://nptel.ac.in"
+          "12-week Elite certification • Score: 60% (Assignments: 22.81/25, Proctored Exam: 36.75/75) • Roll No: NPTEL26CS158S1074200642.",
+        credentialUrl: "assets/certificates/nptel-computer-vision.pdf"
       },
       {
         title: "2nd Prize — Creative Minds: Modeling Mathematical Concepts",
@@ -316,17 +371,17 @@ window.PORTFOLIO_DATA = {
         icon: "trophy",
         accent: "#00E0FF",
         detail:
-          "Certificate of Excellence on International Mathematics Day 2025 at Mangalore Institute of Technology & Engineering, Moodabidri.",
+          "Awarded Certificate of Excellence on International Mathematics Day 2025 at MITE, Moodabidri.",
         credentialUrl: "assets/images/cert-creative-minds.jpg"
       },
       {
-        title: "State-Level Athlete",
-        issuer: "State-Level Athletics",
-        date: "Sports Achievement",
+        title: "State-Level Athlete — Long Jump",
+        issuer: "State-Level Athletics Championship",
+        date: "Long Jump",
         icon: "star",
         accent: "#FF6B9D",
         detail:
-          "Competed at the state level in athletics, demonstrating strong discipline, perseverance, and competitive focus.",
+          "Represented and competed at the state level in Long Jump athletics, combining physical discipline, explosive focus, and competitive spirit.",
         credentialUrl: ""
       }
     ],
@@ -350,7 +405,7 @@ window.PORTFOLIO_DATA = {
     eyebrow: "06 / OPEN COMMS CHANNEL",
     heading: "Let's build something together.",
     subheading:
-      "Have an internship opportunity, project idea, or collaboration in mind? Send a message below and I'll get back to you.",
+      "Have an internship opportunity, project collaboration, or idea to discuss? Drop a message below — it delivers directly to srujanem222@gmail.com.",
     projectTypes: [
       "Internship Opportunity",
       "Project Collaboration",

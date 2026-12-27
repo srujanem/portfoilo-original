@@ -40,9 +40,12 @@
     code: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
     star: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
     // Skill category icons
+    "skill_Programming & Core CS": `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    "skill_AI & ML": `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
     skill_Frontend: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg>`,
     skill_Backend: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>`,
     skill_Database: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`,
+    "skill_Database & Tools": `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`,
     "skill_Tools & DevOps": `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3.5"/></svg>`
   };
 
@@ -1286,15 +1289,26 @@
 
       const btnRect = launchBtn.getBoundingClientRect();
 
+      let delivered = false;
       if (p.formEndpoint) {
         try {
-          await fetch(p.formEndpoint, {
+          const res = await fetch(p.formEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name, email, topic: selectedTopic, message })
+            body: JSON.stringify({
+              name,
+              email,
+              _replyto: email,
+              _subject: `[Portfolio] ${selectedTopic} — from ${name}`,
+              topic: selectedTopic,
+              message,
+              _template: "table",
+              _captcha: "false"
+            })
           });
+          delivered = res.ok;
         } catch {
-          // Graceful fallback still shows confirmation in offline/demo environments
+          delivered = false;
         }
       }
 
@@ -1305,9 +1319,16 @@
             btnRect.top + btnRect.height * 0.3
           );
         }
-        feedback.textContent = `Transmission received, ${name}! Your "${selectedTopic}" message is in orbit — I'll respond shortly.`;
+        if (delivered || !p.formEndpoint) {
+          feedback.textContent = `Message sent, ${name}! Your "${selectedTopic}" inquiry has been delivered to ${p.email}.`;
+        } else {
+          const mailto = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(
+            `[${selectedTopic}] From ${name}`
+          )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
+          feedback.innerHTML = `Thanks, ${name}! If you're viewing locally, <a href="${mailto}" style="text-decoration:underline;font-weight:600;">click here to send directly via your email app</a>.`;
+        }
         feedback.classList.add("is-visible");
-        showToast("Message launched into orbit!");
+        showToast("Message launched!");
         form.reset();
 
         setTimeout(() => {
