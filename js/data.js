@@ -266,6 +266,29 @@ window.PORTFOLIO_DATA = {
           "Built practical student projects including Campus-Navigator and voice-check hosted on GitHub.",
           "Secured 2nd prize in 'Creative Minds: Modeling Mathematical Concepts' on International Mathematics Day 2025."
         ]
+      },
+      {
+        type: "education",
+        period: "Pre-University (PUC)",
+        role: "Pre-University Course (PUC / 12th)",
+        organization: "State Board",
+        location: "Percentage: 93.16%",
+        badge: "Education",
+        achievements: [
+          "Completed Pre-University Course with a strong score of 93.16%.",
+          "Built a solid foundation in mathematics, physics, and analytical problem-solving."
+        ]
+      },
+      {
+        type: "education",
+        period: "10th Standard",
+        role: "10th Standard (State Board / SSLC)",
+        organization: "State Board",
+        location: "Percentage: 95.36%",
+        badge: "Education",
+        achievements: [
+          "Graduated 10th State Board with distinction, scoring 95.36%."
+        ]
       }
     ]
   },
