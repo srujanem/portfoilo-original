@@ -772,6 +772,10 @@
   gap: 22px;
 }
 
+.telemetry-grid--single {
+  grid-template-columns: 1fr;
+}
+
 .telemetry-grid > *,
 .contact-grid > *,
 .projects-grid > *,

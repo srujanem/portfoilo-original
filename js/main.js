@@ -806,10 +806,14 @@
             <div class="badge-issuer mono">${b.issuer}</div>
           </div>
           <p class="badge-detail">${b.detail}</p>
-          <a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer" class="badge-verify mono">
-            <span>View Credential</span>
-            ${ICONS.external}
-          </a>
+          ${
+            b.credentialUrl
+              ? `<a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer" class="badge-verify mono">
+                  <span>View Credential</span>
+                  ${ICONS.external}
+                </a>`
+              : ""
+          }
         </article>`
       )
       .join("");
@@ -828,14 +832,22 @@
   function renderGithubHeatmap() {
     const gh = DATA.achievements.codingStats.github;
     $("#gh-total-contrib").textContent = gh.totalContributions.toLocaleString();
-    $("#gh-handle").textContent = `@${gh.username} ↗`;
+    const ghHandle = $("#gh-handle");
+    ghHandle.textContent = `@${gh.username} ↗`;
+    ghHandle.href = `https://github.com/${gh.username}`;
 
-    $("#gh-mini-stats").innerHTML = `
-      <div class="gh-mini-stat"><strong>${gh.currentStreak}d</strong><span>Current Streak</span></div>
-      <div class="gh-mini-stat"><strong>${gh.longestStreak}d</strong><span>Longest Streak</span></div>
-      <div class="gh-mini-stat"><strong>${gh.starsEarned.toLocaleString()}</strong><span>Stars Earned</span></div>
-      <div class="gh-mini-stat"><strong>${gh.repositories}</strong><span>Public Repos</span></div>
-    `;
+    const miniStats = [
+      `<div class="gh-mini-stat"><strong>${gh.totalContributions.toLocaleString()}</strong><span>Yearly Contributions</span></div>`,
+      `<div class="gh-mini-stat"><strong>${gh.repositories}</strong><span>Public Repos</span></div>`,
+      `<div class="gh-mini-stat"><strong>${gh.starsEarned.toLocaleString()}</strong><span>Stars Earned</span></div>`
+    ];
+    if (gh.currentStreak) {
+      miniStats.unshift(`<div class="gh-mini-stat"><strong>${gh.currentStreak}d</strong><span>Current Streak</span></div>`);
+    }
+    if (gh.longestStreak) {
+      miniStats.push(`<div class="gh-mini-stat"><strong>${gh.longestStreak}d</strong><span>Longest Streak</span></div>`);
+    }
+    $("#gh-mini-stats").innerHTML = miniStats.join("");
 
     // Render 12 month labels ending with current month
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -920,6 +932,11 @@
   function renderDsaStats() {
     const d = DATA.achievements.codingStats.dsa;
     const card = $("#dsa-stats-card");
+    if (!card) return;
+    if (!d) {
+      card.style.display = "none";
+      return;
+    }
     const r = 54;
     const circ = 2 * Math.PI * r;
     const easyLen = (d.easy.solved / d.totalSolved) * circ;
@@ -986,57 +1003,69 @@
 
   // ── 11. TESTIMONIALS MARQUEE & BLOG ARTICLES ──────────────────────────────
   function renderTestimonialsAndArticles() {
+    const writingSection = $("#writing");
+    const hasTestimonials = DATA.testimonials && DATA.testimonials.length > 0;
+    const hasArticles = DATA.articles && DATA.articles.length > 0;
+    if (!hasTestimonials && !hasArticles) {
+      if (writingSection) writingSection.style.display = "none";
+      return;
+    }
+    if (writingSection) writingSection.style.display = "";
+
     const track = $("#testimonials-track");
-    const cardsHtml = DATA.testimonials
-      .map(
-        (t) => `
-        <blockquote class="testimonial-card glass-card">
-          <p class="testimonial-quote">“${t.quote}”</p>
-          <footer class="testimonial-author">
-            <span class="testimonial-avatar" style="--author-accent:${t.accent}">${t.initials}</span>
-            <div>
-              <div class="testimonial-name">${t.author}</div>
-              <div class="testimonial-role">${t.role}</div>
-            </div>
-          </footer>
-        </blockquote>`
-      )
-      .join("");
-    // Duplicate cleanly for seamless 50% CSS marquee loop
-    track.innerHTML = cardsHtml + cardsHtml;
+    if (hasTestimonials && track) {
+      const cardsHtml = DATA.testimonials
+        .map(
+          (t) => `
+          <blockquote class="testimonial-card glass-card">
+            <p class="testimonial-quote">“${t.quote}”</p>
+            <footer class="testimonial-author">
+              <span class="testimonial-avatar" style="--author-accent:${t.accent}">${t.initials}</span>
+              <div>
+                <div class="testimonial-name">${t.author}</div>
+                <div class="testimonial-role">${t.role}</div>
+              </div>
+            </footer>
+          </blockquote>`
+        )
+        .join("");
+      track.innerHTML = cardsHtml + cardsHtml;
+    }
 
     const articlesGrid = $("#articles-grid");
-    articlesGrid.innerHTML = DATA.articles
-      .map(
-        (art) => `
-        <article class="article-card glass-card" data-article-id="${art.id}" tabindex="0" role="button">
-          <div class="article-meta mono">
-            <span class="article-platform">${art.platform}</span>
-            <span>${art.date} • ${art.readTime}</span>
-          </div>
-          <h4 class="article-title">${art.title}</h4>
-          <p class="article-excerpt">${art.excerpt}</p>
-          <div class="tech-tags">
-            ${art.tags.map((tag) => `<span class="tech-tag">${tag}</span>`).join("")}
-          </div>
-          <span class="article-read-cta mono">Read Article →</span>
-        </article>`
-      )
-      .join("");
+    if (hasArticles && articlesGrid) {
+      articlesGrid.innerHTML = DATA.articles
+        .map(
+          (art) => `
+          <article class="article-card glass-card" data-article-id="${art.id}" tabindex="0" role="button">
+            <div class="article-meta mono">
+              <span class="article-platform">${art.platform}</span>
+              <span>${art.date} • ${art.readTime}</span>
+            </div>
+            <h4 class="article-title">${art.title}</h4>
+            <p class="article-excerpt">${art.excerpt}</p>
+            <div class="tech-tags">
+              ${art.tags.map((tag) => `<span class="tech-tag">${tag}</span>`).join("")}
+            </div>
+            <span class="article-read-cta mono">Read Article →</span>
+          </article>`
+        )
+        .join("");
 
-    $$(".article-card", articlesGrid).forEach((card) => {
-      const openArt = () => {
-        const art = DATA.articles.find((a) => a.id === card.dataset.articleId);
-        if (art) openArticleModal(art);
-      };
-      card.addEventListener("click", openArt);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openArt();
-        }
+      $$(".article-card", articlesGrid).forEach((card) => {
+        const openArt = () => {
+          const art = DATA.articles.find((a) => a.id === card.dataset.articleId);
+          if (art) openArticleModal(art);
+        };
+        card.addEventListener("click", openArt);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openArt();
+          }
+        });
       });
-    });
+    }
   }
 
   // ── 12. MODAL SYSTEM (PROJECT CASE STUDY & ARTICLE READER) ────────────────

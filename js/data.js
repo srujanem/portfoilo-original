@@ -3,8 +3,6 @@
  * ORBIT PORTFOLIO — SINGLE SOURCE OF TRUTH (js/data.js)
  * ============================================================================
  * Personalize your entire portfolio AND printable resume by editing this file.
- * Every section (Hero, About, Skills, Projects, Timeline, Achievements,
- * Testimonials, Blog, Contact, and resume.html) reads directly from here.
  * ============================================================================
  */
 
@@ -16,15 +14,15 @@ window.PORTFOLIO_DATA = {
     fullName: "Srujan EM",
     initials: "SE",
     brandName: "SRUJAN.ORBIT",
-    role: "CS Student & Full-Stack Developer",
+    role: "CS Student & AI/ML Enthusiast",
     typewriterRoles: [
       "CS Student",
-      "Full-Stack Developer",
-      "AI & Web Builder",
-      "Open Source Learner"
+      "AI/ML Prompt Builder",
+      "Web Developer",
+      "State-Level Athlete"
     ],
     tagline:
-      "Computer Science student building practical web apps, AI-powered tools, and clean user interfaces — turning ideas into real-world software.",
+      "Computer Science student building practical web apps and AI-powered tools through code and prompting — turning ideas into real-world software.",
     availability: "Open to internships & collaborations",
     location: "Sringeri, India",
     timezone: "Asia/Kolkata",
@@ -58,20 +56,20 @@ window.PORTFOLIO_DATA = {
     eyebrow: "01 / ABOUT THE PILOT",
     heading: "CS student building AI-powered ideas through code & prompting.",
     paragraphs: [
-      "I'm Srujan EM, a Computer Science student from Sringeri, India with 3 years of coding experience. I love exploring how AI/ML models can be built, guided, and integrated through thoughtful prompting to solve everyday problems.",
-      "From campus utilities to AI voice and authentication experiments, I enjoy learning by building real projects—combining curiosity, clean web interfaces, and hands-on experimentation."
+      "I'm Srujan EM, a 3rd-year Computer Science & Engineering student from Sringeri, India with 3 years of coding experience. I enjoy building AI/ML models and applications through structured prompting to solve everyday problems.",
+      "Outside of academics and coding, I am a State-Level Athlete and an avid stamp collector — bringing the same discipline, curiosity, and focus to every project I build."
     ],
     highlights: [
       { label: "Years Coding", value: 3, suffix: "+" },
-      { label: "Projects Built", value: 2, suffix: "+" },
+      { label: "Featured Projects", value: 2, suffix: "" },
       { label: "Tech Learning", value: 2, suffix: "+" },
       { label: "GitHub Contributions", value: 423, suffix: "" }
     ],
     interests: [
+      { icon: "🏃", label: "State-Level Athletics" },
       { icon: "📮", label: "Stamp Collection" },
       { icon: "🤖", label: "AI/ML Prompting" },
-      { icon: "💻", label: "Building Projects" },
-      { icon: "🧩", label: "Open Source" }
+      { icon: "💻", label: "Building Projects" }
     ]
   },
 
@@ -80,9 +78,8 @@ window.PORTFOLIO_DATA = {
     eyebrow: "02 / ORBITAL SKILL MATRIX",
     heading: "Technologies & tools in my active orbit.",
     subheading:
-      "Hover over any orbiting node to inspect what I'm using and learning, or filter by domain.",
+      "Hover over any orbiting node to inspect what I use and am learning, or filter by domain.",
     categories: ["All", "AI & Prompting", "Frontend", "Backend", "Tools & DevOps", "Soft Skills"],
-    // orbitRing: 1 (inner), 2 (middle), 3 (outer) — Soft Skills appear in cards/matrix
     items: [
       {
         id: "prompting",
@@ -104,7 +101,7 @@ window.PORTFOLIO_DATA = {
         years: "2 yrs",
         orbitRing: 1,
         color: "#3178C6",
-        note: "Building interactive web apps such as Smartcampus360 and Campus-Navigator."
+        note: "Used to build interactive web projects such as Campus-Navigator."
       },
       {
         id: "html",
@@ -137,7 +134,7 @@ window.PORTFOLIO_DATA = {
         years: "2 yrs",
         orbitRing: 2,
         color: "#FFD43B",
-        note: "Used for AI/ML experiments and backend logic such as ai-shield-auth."
+        note: "Used for AI/ML experiments and backend scripting."
       },
       {
         id: "git",
@@ -169,14 +166,14 @@ window.PORTFOLIO_DATA = {
         desc: "Breaking down real-world ideas into clear prompts and iterative prototypes."
       },
       {
-        name: "Fast Learning",
-        level: 88,
-        desc: "Picking up new tools, frameworks, and concepts quickly through hands-on projects."
+        name: "Discipline & Focus",
+        level: 92,
+        desc: "Built through state-level athletics training and carried into engineering work."
       },
       {
-        name: "Curiosity & Creativity",
-        level: 92,
-        desc: "Exploring new ways to apply AI/ML in campus and everyday applications."
+        name: "Fast Learning",
+        level: 88,
+        desc: "Picking up new tools and concepts quickly through hands-on projects."
       },
       {
         name: "Collaboration",
@@ -189,7 +186,7 @@ window.PORTFOLIO_DATA = {
   // ── 4. FEATURED PROJECTS ───────────────────────────────────────────────────
   projects: {
     eyebrow: "03 / FEATURED MISSIONS",
-    heading: "Selected projects & experiments.",
+    heading: "Selected projects.",
     subheading:
       "Click either card to inspect the Problem → Solution → Role breakdown and explore the source code on GitHub.",
     categories: ["All", "Web", "AI"],
@@ -251,11 +248,11 @@ window.PORTFOLIO_DATA = {
     ]
   },
 
-  // ── 5. EXPERIENCE & EDUCATION TIMELINE ─────────────────────────────────────
+  // ── 5. EDUCATION TIMELINE ──────────────────────────────────────────────────
   timeline: {
     eyebrow: "04 / FLIGHT LOG",
     heading: "Education & learning journey.",
-    subheading: "The milestones shaping my Computer Science and AI journey.",
+    subheading: "The academic path shaping my Computer Science and AI journey.",
     items: [
       {
         type: "education",
@@ -266,18 +263,18 @@ window.PORTFOLIO_DATA = {
         badge: "Education",
         achievements: [
           "Currently in 3rd year, focusing on Computer Science fundamentals, web technologies, and AI/ML prompting.",
-          "Building practical student projects like Campus-Navigator and voice-check hosted on GitHub.",
-          "Active learner exploring modern AI-assisted development workflows and open-source collaboration."
+          "Built practical student projects including Campus-Navigator and voice-check hosted on GitHub.",
+          "Secured 2nd prize in 'Creative Minds: Modeling Mathematical Concepts' on International Mathematics Day 2025."
         ]
       }
     ]
   },
 
-  // ── 6. ACHIEVEMENTS, CERTIFICATIONS & CODING METRICS ───────────────────────
+  // ── 6. ACHIEVEMENTS, CERTIFICATIONS & GITHUB ACTIVITY ──────────────────────
   achievements: {
     eyebrow: "05 / ORBITAL HONORS & TELEMETRY",
-    heading: "Certifications, awards & GitHub activity.",
-    subheading: "Verified academic certifications, competition awards, and coding activity.",
+    heading: "Certifications, achievements & GitHub activity.",
+    subheading: "Verified certifications, competition awards, athletics, and GitHub contributions.",
     badges: [
       {
         title: "Computer Vision — NPTEL Elite",
@@ -285,7 +282,8 @@ window.PORTFOLIO_DATA = {
         date: "Jul–Oct 2026",
         icon: "sparkles",
         accent: "#7C5CFF",
-        detail: "12-week Elite course • Score: 60% (Assignments: 22.81/25, Proctored Exam: 36.75/75) • Roll No: NPTEL26CS158S1074200642.",
+        detail:
+          "12-week Elite course • Consolidated score: 60% (Assignments: 22.81/25, Proctored Exam: 36.75/75) • Roll No: NPTEL26CS158S1074200642.",
         credentialUrl: "https://nptel.ac.in"
       },
       {
@@ -294,137 +292,47 @@ window.PORTFOLIO_DATA = {
         date: "Mar 2025",
         icon: "trophy",
         accent: "#00E0FF",
-        detail: "Certificate of Excellence on International Mathematics Day 2025 at MITE, Moodabidri.",
+        detail:
+          "Certificate of Excellence on International Mathematics Day 2025 at Mangalore Institute of Technology & Engineering, Moodabidri.",
         credentialUrl: "assets/images/cert-creative-minds.jpg"
+      },
+      {
+        title: "State-Level Athlete",
+        issuer: "State-Level Athletics",
+        date: "Sports Achievement",
+        icon: "star",
+        accent: "#FF6B9D",
+        detail:
+          "Competed at the state level in athletics, demonstrating strong discipline, perseverance, and competitive focus.",
+        credentialUrl: ""
       }
     ],
     codingStats: {
       github: {
         username: "srujanem",
         totalContributions: 423,
-        currentStreak: 12,
-        longestStreak: 28,
         repositories: 7,
         starsEarned: 1
       },
-      dsa: {
-        platform: "LeetCode & Codeforces",
-        handle: "alex_mercer",
-        totalSolved: 642,
-        totalAvailable: 3200,
-        easy: { solved: 218, total: 820 },
-        medium: { solved: 336, total: 1700 },
-        hard: { solved: 88, total: 680 },
-        contestRating: 2048,
-        topPercentile: "Top 2.1%",
-        badgeLabel: "Knight / Candidate Master"
-      }
+      dsa: null
     }
   },
 
-  // ── 7. TESTIMONIALS & WRITING ──────────────────────────────────────────────
-  testimonials: [
-    {
-      quote:
-        "Alex has that rare blend of deep systems clarity and an artist's eye for interaction design. He rebuilt our core dashboard into something customers genuinely brag about.",
-      author: "Priya Nair",
-      role: "VP of Engineering, NovaScale Labs",
-      initials: "PN",
-      accent: "#7C5CFF"
-    },
-    {
-      quote:
-        "Hands down the fastest engineer I've collaborated with from Figma spec to production. His attention to micro-interactions and Lighthouse performance is unmatched.",
-      author: "Daniel Kowalski",
-      role: "Staff Product Designer, Hyperion",
-      initials: "DK",
-      accent: "#00E0FF"
-    },
-    {
-      quote:
-        "When our launch needed a show-stopping interactive 3D showcase under a tight 3-week deadline, Alex delivered 60fps magic with clean, maintainable code.",
-      author: "Maya Lin",
-      role: "Co-Founder, Lumina AI",
-      initials: "ML",
-      accent: "#FF6B9D"
-    },
-    {
-      quote:
-        "During our hackathon finals, Alex architected the backend streaming graph and frontend UI simultaneously while keeping the whole team calm and focused.",
-      author: "Rohan Verma",
-      role: "ML Engineer & Hackathon Teammate",
-      initials: "RV",
-      accent: "#38BDF8"
-    },
-    {
-      quote:
-        "Every pull request from Alex reads like a well-edited essay — thoughtful abstractions, thorough Playwright tests, and zero regressions.",
-      author: "Elena Rostova",
-      role: "Principal Engineer, CloudGrid",
-      initials: "ER",
-      accent: "#A78BFA"
-    }
-  ],
-
-  articles: [
-    {
-      id: "webgl-60fps",
-      title: "Engineering 60fps Interactive 3D Graphics in the Browser Without Bloating Your Bundle",
-      platform: "Dev.to",
-      date: "Nov 2026",
-      readTime: "6 min read",
-      tags: ["Canvas 3D", "Performance", "Math"],
-      excerpt:
-        "How perspective projection matrices, painter's depth sorting, and DPR-aware rendering let you build hypnotic 3D visuals in under 10KB of JavaScript.",
-      body: [
-        "Rich interactive 3D graphics often come with a hidden tax: megabyte-heavy bundles, slow first contentful paint, and scorching laptop fans. Yet most portfolio hero visuals and telemetry globes don't actually require a full AAA physics engine.",
-        "By combining a subdivided icosahedron with clean 3×3 Euler rotation matrices, perspective projection, and painter's algorithm z-sorting, you can render glowing holographic geometry and occluded particle rings at a locked 60fps across desktop and mobile.",
-        "Three practical rules keep frame times under 4ms: (1) Cap devicePixelRatio to 2 to avoid rendering 9× pixels on high-density displays; (2) Pause animation loops automatically using IntersectionObserver when the canvas scrolls off-screen; and (3) Always honor prefers-reduced-motion so motion-sensitive visitors get a calm, crisp still frame."
-      ]
-    },
-    {
-      id: "glassmorphism-systems",
-      title: "Designing Accessible Dark-Mode Glassmorphism That Actually Passes Contrast Audits",
-      platform: "Hashnode",
-      date: "Sep 2026",
-      readTime: "5 min read",
-      tags: ["UI Systems", "CSS", "Accessibility"],
-      excerpt:
-        "Translucent frosted surfaces look futuristic until busy backgrounds ruin text legibility. Here is the layered token system I use in production.",
-      body: [
-        "Glassmorphism gets a bad reputation when designers slap backdrop-filter: blur(12px) onto low-opacity white cards over bright gradients and hope for the best. Good dark-mode glass relies on disciplined surface layering.",
-        "Start with a rich deep-space canvas (#0A0E1A rather than pure #000000) so translucent surfaces retain tonal depth. Give cards a dark translucent tint (rgba(17, 24, 46, 0.68)) rather than bright white alpha, pair them with 1px luminous gradient top-edge borders that mimic overhead light, and enforce WCAG AA 4.5:1 contrast on body text.",
-        "Finally, elevate interactive cards on hover by subtly brightening border luminance and shifting radial spotlight highlights rather than cranking drop-shadow opacity — it keeps dark UIs crisp instead of muddy."
-      ]
-    },
-    {
-      id: "crdt-multiplayer",
-      title: "Inside Sub-30ms Multiplayer State: Lessons From Building OrbitDocs With Yjs",
-      platform: "Medium",
-      date: "Jul 2026",
-      readTime: "8 min read",
-      tags: ["Distributed Systems", "CRDT", "WebSockets"],
-      excerpt:
-        "Practical patterns for syncing spatial canvases, ephemeral cursor awareness, and offline edits without last-write-wins data loss.",
-      body: [
-        "When two users drag connected nodes and edit nested text blocks at the exact same millisecond, naive REST patching quickly collapses into clobbered state. Conflict-Free Replicated Data Types (CRDTs) invert that complexity by making concurrent operations mathematically commutative.",
-        "In OrbitDocs, we separate persistent document mutations (Y.Map & Y.Text synced to PostgreSQL snapshots) from high-frequency ephemeral awareness states (live cursor coordinates and selection halos broadcast purely over Redis Pub/Sub).",
-        "Combining quad-tree spatial culling on the client with binary WebSocket frame batching allowed 40 simultaneous editors on a 1,000-node canvas to stay under 30ms perceived sync latency."
-      ]
-    }
-  ],
+  // ── 7. TESTIMONIALS & WRITING (Hidden when empty) ──────────────────────────
+  testimonials: [],
+  articles: [],
 
   // ── 8. CONTACT ─────────────────────────────────────────────────────────────
   contact: {
-    eyebrow: "07 / OPEN COMMS CHANNEL",
-    heading: "Let's build something extraordinary together.",
+    eyebrow: "06 / OPEN COMMS CHANNEL",
+    heading: "Let's build something together.",
     subheading:
-      "Have an ambitious product idea, an open engineering role, or a creative collaboration in mind? Drop a transmission below and I'll reply within 24 hours.",
+      "Have an internship opportunity, project idea, or collaboration in mind? Send a message below and I'll get back to you.",
     projectTypes: [
-      "Full-Time Role",
-      "Freelance Project",
-      "Technical Consultation",
-      "Open Source / Collab"
+      "Internship Opportunity",
+      "Project Collaboration",
+      "AI / Web Idea",
+      "General Inquiry"
     ]
   }
 };
