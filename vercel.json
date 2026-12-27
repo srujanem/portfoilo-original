@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/data/(.*)",
+      "destination": "/demos/campus-navigator/data/$1"
+    },
+    {
+      "source": "/photos/(.*)",
+      "destination": "/demos/campus-navigator/photos/$1"
+    },
+    {
       "source": "/demos/campus-navigator/(.*)",
       "destination": "/demos/campus-navigator/index.html"
     }
