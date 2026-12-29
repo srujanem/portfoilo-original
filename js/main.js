@@ -821,13 +821,6 @@
             <div class="badge-emblem">${ICONS[b.icon] || ICONS.star}</div>
             <span class="badge-date mono">${b.date}</span>
           </div>
-          ${
-            b.previewImage
-              ? `<button type="button" class="badge-thumb" data-cert-idx="${idx}" aria-label="Preview ${b.title} certificate">
-                  <img src="${b.previewImage}" alt="${b.title} certificate preview" loading="lazy" />
-                </button>`
-              : ""
-          }
           <div>
             <h3 class="badge-title">${b.title}</h3>
             <div class="badge-issuer mono">${b.issuer}</div>
