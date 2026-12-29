@@ -362,6 +362,7 @@ window.PORTFOLIO_DATA = {
         accent: "#7C5CFF",
         detail:
           "12-week Elite certification • Score: 60% (Assignments: 22.81/25, Proctored Exam: 36.75/75) • Roll No: NPTEL26CS158S1074200642.",
+        previewImage: "assets/images/cert-nptel-cv.jpg",
         credentialUrl: "assets/certificates/nptel-computer-vision.pdf"
       },
       {
@@ -372,6 +373,7 @@ window.PORTFOLIO_DATA = {
         accent: "#00E0FF",
         detail:
           "Awarded Certificate of Excellence on International Mathematics Day 2025 at MITE, Moodabidri.",
+        previewImage: "assets/images/cert-creative-minds.jpg",
         credentialUrl: "assets/images/cert-creative-minds.jpg"
       },
       {

@@ -296,6 +296,10 @@
           </ul>
         </section>
       `;
+
+      if (window.location.search.includes("print=1")) {
+        setTimeout(() => window.print(), 350);
+      }
     })();
   </script>
 </body>

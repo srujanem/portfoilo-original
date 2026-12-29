@@ -815,28 +815,42 @@
     const carousel = $("#badges-carousel");
     carousel.innerHTML = ach.badges
       .map(
-        (b) => `
+        (b, idx) => `
         <article class="badge-card glass-card" style="--badge-accent: ${b.accent}">
           <div class="badge-card-top">
             <div class="badge-emblem">${ICONS[b.icon] || ICONS.star}</div>
             <span class="badge-date mono">${b.date}</span>
           </div>
+          ${
+            b.previewImage
+              ? `<button type="button" class="badge-thumb" data-cert-idx="${idx}" aria-label="Preview ${b.title} certificate">
+                  <img src="${b.previewImage}" alt="${b.title} certificate preview" loading="lazy" />
+                </button>`
+              : ""
+          }
           <div>
             <h3 class="badge-title">${b.title}</h3>
             <div class="badge-issuer mono">${b.issuer}</div>
           </div>
           <p class="badge-detail">${b.detail}</p>
           ${
-            b.credentialUrl
-              ? `<a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer" class="badge-verify mono">
+            b.previewImage || b.credentialUrl
+              ? `<button type="button" class="badge-verify mono" data-cert-idx="${idx}">
                   <span>View Official Certificate</span>
                   ${ICONS.external}
-                </a>`
+                </button>`
               : `<span class="badge-verified-pill mono">★ Verified Athletic Honor</span>`
           }
         </article>`
       )
       .join("");
+
+    carousel.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-cert-idx]");
+      if (!trigger) return;
+      const badge = ach.badges[Number(trigger.dataset.certIdx)];
+      if (badge) openCertificateModal(badge);
+    });
 
     $("#badge-prev")?.addEventListener("click", () => {
       carousel.scrollBy({ left: -340, behavior: "smooth" });
@@ -1142,6 +1156,108 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && backdrop.classList.contains("is-open")) close();
     });
+
+    // Wire all Resume buttons to open the mobile-friendly in-app Resume Viewer
+    document.addEventListener("click", (e) => {
+      const resumeTrigger = e.target.closest("[data-open-resume]");
+      if (!resumeTrigger) return;
+      e.preventDefault();
+      // Close mobile drawer if open
+      const drawer = $("#mobile-drawer");
+      const mBtn = $("#mobile-menu-btn");
+      if (drawer && drawer.classList.contains("is-open")) {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        mBtn?.setAttribute("aria-expanded", "false");
+      }
+      openResumeModal();
+    });
+  }
+
+  function openCertificateModal(badge) {
+    const imgSrc = badge.previewImage || badge.credentialUrl;
+    const downloadUrl = badge.credentialUrl || badge.previewImage;
+    const isPdf = /\.pdf$/i.test(downloadUrl || "");
+
+    openModalHtml(`
+      <span class="section-eyebrow mono">${badge.issuer} • ${badge.date}</span>
+      <h2 id="modal-title" class="modal-title">${badge.title}</h2>
+      <p style="color: var(--text-muted);">${badge.detail}</p>
+      ${
+        imgSrc
+          ? `<img class="cert-modal-img" src="${imgSrc}" alt="${badge.title} official certificate" />`
+          : ""
+      }
+      <div class="modal-footer-actions">
+        ${
+          downloadUrl
+            ? `<a href="${downloadUrl}" download class="btn btn--primary">
+                <span>Download ${isPdf ? "Official PDF" : "Certificate"}</span>
+              </a>
+              <a href="${downloadUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--glass">
+                <span>Open Full File</span>
+                ${ICONS.external}
+              </a>`
+            : ""
+        }
+      </div>
+    `);
+  }
+
+  function openResumeModal() {
+    const p = DATA.profile;
+    const eduHtml = DATA.timeline.items
+      .map(
+        (e) =>
+          `<li><strong>${e.role}</strong> — ${e.organization} <span class="mono" style="color:var(--accent-cyan);">(${e.location})</span></li>`
+      )
+      .join("");
+    const skillsHtml = DATA.skills.items.map((s) => `<span class="tech-tag">${s.name}</span>`).join("");
+    const projHtml = DATA.projects.items
+      .map(
+        (proj) =>
+          `<li><strong>${proj.title}</strong> — ${proj.pitch} (<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">Live Demo</a>)</li>`
+      )
+      .join("");
+    const achHtml = DATA.achievements.badges
+      .map((b) => `<li><strong>${b.title}</strong> — ${b.issuer} (${b.date})</li>`)
+      .join("");
+
+    openModalHtml(`
+      <span class="section-eyebrow mono">OFFICIAL RESUME • ${p.location}</span>
+      <h2 id="modal-title" class="modal-title">${p.fullName}</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 14px;">${p.role} • <a href="mailto:${p.email}" style="color:var(--accent-cyan);">${p.email}</a></p>
+
+      <div class="modal-footer-actions" style="margin-top: 8px; margin-bottom: 18px;">
+        <a href="${p.resumeUrl}" class="btn btn--primary">
+          <span>Open Full Printable Resume</span>
+          ${ICONS.external}
+        </a>
+        <a href="${p.resumeUrl}?print=1" class="btn btn--glass">
+          <span>Print / Save as PDF</span>
+        </a>
+      </div>
+
+      <div class="resume-modal-block">
+        <h4>Education</h4>
+        <ul class="resume-modal-list">${eduHtml}</ul>
+      </div>
+
+      <div class="resume-modal-block">
+        <h4>Technical Skills</h4>
+        <div class="tech-tags">${skillsHtml}</div>
+      </div>
+
+      <div class="resume-modal-block">
+        <h4>Featured Live Projects</h4>
+        <ul class="resume-modal-list">${projHtml}</ul>
+      </div>
+
+      <div class="resume-modal-block">
+        <h4>Certifications &amp; Achievements</h4>
+        <ul class="resume-modal-list">${achHtml}</ul>
+      </div>
+    `);
   }
 
   function openModalHtml(html) {
@@ -1449,8 +1565,9 @@
       if (/(cert|nptel|award|achiev|sport|athlet|long jump|prize|vision|hobby|stamp)/.test(q)) {
         const badges = DATA.achievements.badges
           .map((b) => {
-            const link = b.credentialUrl
-              ? ` — <a href="${b.credentialUrl}" target="_blank" rel="noopener noreferrer">View</a>`
+            const viewUrl = b.previewImage || b.credentialUrl;
+            const link = viewUrl
+              ? ` — <a href="${viewUrl}" target="_blank" rel="noopener noreferrer">View</a>`
               : "";
             return `• <strong>${b.title}</strong> (${b.issuer})${link}`;
           })
@@ -1463,7 +1580,7 @@
       }
 
       if (/(resume|cv|pdf|download)/.test(q)) {
-        return `You can view or save a clean PDF copy of ${p.firstName}'s resume here: <a href="${p.resumeUrl}" target="_blank" rel="noopener noreferrer">Open Printable Resume ↗</a>`;
+        return `You can open ${p.firstName}'s resume right here: <a href="${p.resumeUrl}" data-open-resume>View / Download Resume ↗</a>`;
       }
 
       if (/^(hi|hello|hey|yo|sup|greetings)\b/.test(q)) {
@@ -1545,7 +1662,7 @@
             revealObserver.unobserve(entry.target);
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0.01, rootMargin: "0px 0px 60px 0px" }
       );
     }
 
