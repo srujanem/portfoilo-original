@@ -858,25 +858,49 @@
 
   function renderGithubHeatmap() {
     const gh = DATA.achievements.codingStats.github;
-    $("#gh-total-contrib").textContent = gh.totalContributions.toLocaleString();
     const ghHandle = $("#gh-handle");
     ghHandle.textContent = `@${gh.username} ↗`;
     ghHandle.href = `https://github.com/${gh.username}`;
 
-    const miniStats = [
-      `<div class="gh-mini-stat"><strong>${gh.totalContributions.toLocaleString()}</strong><span>Yearly Contributions</span></div>`,
-      `<div class="gh-mini-stat"><strong>${gh.repositories}</strong><span>Public Repos</span></div>`,
-      `<div class="gh-mini-stat"><strong>${gh.starsEarned.toLocaleString()}</strong><span>Stars Earned</span></div>`
-    ];
-    if (gh.currentStreak) {
-      miniStats.unshift(`<div class="gh-mini-stat"><strong>${gh.currentStreak}d</strong><span>Current Streak</span></div>`);
+    // Paint last cached live snapshot immediately if available
+    const cacheKey = `orbit-gh-live-${gh.username}`;
+    let cached = null;
+    try {
+      cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+    } catch {
+      cached = null;
     }
-    if (gh.longestStreak) {
-      miniStats.push(`<div class="gh-mini-stat"><strong>${gh.longestStreak}d</strong><span>Longest Streak</span></div>`);
-    }
-    $("#gh-mini-stats").innerHTML = miniStats.join("");
 
-    // Render 12 month labels ending with current month
+    if (cached && Array.isArray(cached.contributions) && cached.contributions.length > 0) {
+      applyGithubContributionData(gh, cached.contributions, cached.total);
+      renderGithubMiniStats({
+        totalContributions: cached.total,
+        repositories: typeof cached.repositories === "number" ? cached.repositories : gh.repositories,
+        starsEarned: typeof cached.starsEarned === "number" ? cached.starsEarned : gh.starsEarned,
+        currentStreak: cached.currentStreak,
+        longestStreak: cached.longestStreak,
+        isLive: true
+      });
+    } else {
+      $("#gh-total-contrib").textContent = gh.totalContributions.toLocaleString();
+      renderGithubMiniStats({
+        totalContributions: gh.totalContributions,
+        repositories: gh.repositories,
+        starsEarned: gh.starsEarned,
+        isLive: false
+      });
+      drawFallbackMonthLabels();
+      const grid = $("#heatmap-grid");
+      if (grid) {
+        grid.innerHTML = Array.from({ length: 52 * 7 }, () => `<span class="hm-cell hm-l0"></span>`).join("");
+      }
+    }
+
+    // Always fetch fresh live GitHub stats & contribution graph
+    syncLiveGithubStats(gh, cacheKey);
+  }
+
+  function drawFallbackMonthLabels() {
     const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const now = new Date();
     const monthsHtml = [];
@@ -884,46 +908,111 @@
       const m = (now.getMonth() - i + 12) % 12;
       monthsHtml.push(`<span>${monthNames[m]}</span>`);
     }
-    $("#heatmap-months").innerHTML = monthsHtml.join("");
+    const el = $("#heatmap-months");
+    if (el) el.innerHTML = monthsHtml.join("");
+  }
 
-    // Deterministic pseudo-random 52-week x 7-day heatmap
+  function renderGithubMiniStats({ totalContributions, repositories, starsEarned, currentStreak, longestStreak, isLive }) {
+    const statsEl = $("#gh-mini-stats");
+    if (!statsEl) return;
+    const parts = [
+      `<div class="gh-mini-stat"><strong>${Number(totalContributions).toLocaleString()}</strong><span>Yearly Contributions${isLive ? " (Live)" : ""}</span></div>`,
+      `<div class="gh-mini-stat"><strong>${repositories}</strong><span>Public Repos${isLive ? " (Live)" : ""}</span></div>`,
+      `<div class="gh-mini-stat"><strong>${Number(starsEarned).toLocaleString()}</strong><span>Stars Earned</span></div>`
+    ];
+    if (typeof currentStreak === "number") {
+      parts.push(`<div class="gh-mini-stat"><strong>${currentStreak}d</strong><span>Current Streak</span></div>`);
+    }
+    if (typeof longestStreak === "number") {
+      parts.push(`<div class="gh-mini-stat"><strong>${longestStreak}d</strong><span>Longest Streak</span></div>`);
+    }
+    statsEl.innerHTML = parts.join("");
+  }
+
+  function computeStreaks(days) {
+    let longestStreak = 0;
+    let run = 0;
+    for (const d of days) {
+      if ((d.count || 0) > 0) {
+        run++;
+        if (run > longestStreak) longestStreak = run;
+      } else {
+        run = 0;
+      }
+    }
+
+    let currentStreak = 0;
+    let idx = days.length - 1;
+    // Allow today to have 0 commits so an active streak isn't broken before the first commit of the day
+    if (idx >= 0 && (days[idx].count || 0) === 0) {
+      idx--;
+    }
+    while (idx >= 0 && (days[idx].count || 0) > 0) {
+      currentStreak++;
+      idx--;
+    }
+    return { currentStreak, longestStreak };
+  }
+
+  function applyGithubContributionData(gh, days, total) {
     const grid = $("#heatmap-grid");
     const tooltip = $("#floating-tooltip");
-    const totalDays = 52 * 7;
-    const frag = document.createDocumentFragment();
-    let seed = 4219;
-    const rand = () => {
-      seed = (seed * 16807) % 2147483647;
-      return (seed - 1) / 2147483646;
-    };
+    if (!grid || !Array.isArray(days) || days.length === 0) return;
 
-    for (let i = 0; i < totalDays; i++) {
-      const dayDate = new Date(now);
-      dayDate.setDate(now.getDate() - (totalDays - 1 - i));
-      const dow = dayDate.getDay();
-      const wave = Math.sin(i * 0.085) * 0.25 + 0.5;
-      const weekendBias = dow === 0 || dow === 6 ? 0.65 : 1.05;
-      const r = rand() * wave * weekendBias;
+    // Update total count in GitHub Activity Matrix + DATA + About Me stat card
+    gh.totalContributions = total;
+    $("#gh-total-contrib").textContent = Number(total).toLocaleString();
 
-      let level = 0;
-      let commits = 0;
-      if (r > 0.62) {
-        level = 4;
-        commits = Math.floor(rand() * 7) + 9;
-      } else if (r > 0.44) {
-        level = 3;
-        commits = Math.floor(rand() * 4) + 5;
-      } else if (r > 0.27) {
-        level = 2;
-        commits = Math.floor(rand() * 3) + 2;
-      } else if (r > 0.14) {
-        level = 1;
-        commits = 1;
+    const ghAboutStat = DATA.about.highlights.find((s) => /github/i.test(s.label));
+    if (ghAboutStat) ghAboutStat.value = total;
+    $$("#about-stats .stat-card").forEach((card) => {
+      const label = $(".stat-label", card)?.textContent || "";
+      if (/github/i.test(label)) {
+        const valEl = $(".stat-value", card);
+        if (valEl) {
+          valEl.dataset.countTarget = String(total);
+          valEl.textContent = Number(total).toLocaleString();
+        }
       }
+    });
 
+    // Align the first column to Sunday like GitHub's contribution graph
+    const firstDate = new Date(`${days[0].date}T00:00:00`);
+    const leadingEmpty = firstDate.getDay();
+    const recentDays = days.slice(-371);
+
+    // Month header labels across the 12 most recent months
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const monthLabels = [];
+    let lastMonth = -1;
+    for (let i = 0; i < recentDays.length; i++) {
+      const dt = new Date(`${recentDays[i].date}T00:00:00`);
+      const m = dt.getMonth();
+      if (m !== lastMonth && (dt.getDate() <= 7 || i === 0)) {
+        monthLabels.push(monthNames[m]);
+        lastMonth = m;
+      }
+    }
+    const monthsEl = $("#heatmap-months");
+    if (monthsEl && monthLabels.length) {
+      monthsEl.innerHTML = monthLabels.slice(-12).map((m) => `<span>${m}</span>`).join("");
+    }
+
+    const frag = document.createDocumentFragment();
+    for (let p = 0; p < leadingEmpty; p++) {
+      const pad = document.createElement("span");
+      pad.className = "hm-cell hm-l0";
+      pad.style.visibility = "hidden";
+      frag.appendChild(pad);
+    }
+
+    for (const day of recentDays) {
+      const count = Number(day.count) || 0;
+      const level = Math.max(0, Math.min(4, Number(day.level) || 0));
+      const dt = new Date(`${day.date}T00:00:00`);
       const cell = document.createElement("span");
       cell.className = `hm-cell hm-l${level}`;
-      const label = `${commits} contribution${commits === 1 ? "" : "s"} on ${dayDate.toLocaleDateString("en-US", {
+      const label = `${count} contribution${count === 1 ? "" : "s"} on ${dt.toLocaleDateString("en-US", {
         month: "short",
         day: "numeric",
         year: "numeric"
@@ -954,41 +1043,105 @@
 
     grid.innerHTML = "";
     grid.appendChild(frag);
-    syncLiveGithubStats(gh);
   }
 
-  async function syncLiveGithubStats(gh) {
+  async function syncLiveGithubStats(gh, cacheKey) {
     if (!gh || !gh.username) return;
-    try {
-      const [userRes, reposRes] = await Promise.all([
-        fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}`, {
-          headers: { Accept: "application/vnd.github+json" }
-        }),
-        fetch(`https://api.github.com/users/${encodeURIComponent(gh.username)}/repos?per_page=100`, {
-          headers: { Accept: "application/vnd.github+json" }
-        })
-      ]);
-      if (!userRes.ok) return;
-      const userData = await userRes.json();
-      const publicRepos = typeof userData.public_repos === "number" ? userData.public_repos : gh.repositories;
+    const uname = encodeURIComponent(gh.username);
+    let totalContributions = gh.totalContributions;
+    let repositories = gh.repositories;
+    let starsEarned = gh.starsEarned;
+    let contributions = null;
+    let currentStreak;
+    let longestStreak;
+    let gotLive = false;
 
-      let totalStars = gh.starsEarned;
-      if (reposRes.ok) {
-        const repos = await reposRes.json();
+    const [contribResult, userResult, reposResult] = await Promise.allSettled([
+      fetch(`https://github-contributions-api.jogruber.de/v4/${uname}?y=last`, { cache: "no-store" }),
+      fetch(`https://api.github.com/users/${uname}`, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store"
+      }),
+      fetch(`https://api.github.com/users/${uname}/repos?per_page=100`, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store"
+      })
+    ]);
+
+    if (contribResult.status === "fulfilled" && contribResult.value.ok) {
+      try {
+        const contribData = await contribResult.value.json();
+        if (Array.isArray(contribData.contributions) && contribData.contributions.length > 0) {
+          contributions = contribData.contributions;
+          const apiTotal = contribData.total?.lastYear;
+          totalContributions =
+            typeof apiTotal === "number"
+              ? apiTotal
+              : contributions.reduce((sum, d) => sum + (Number(d.count) || 0), 0);
+          const streaks = computeStreaks(contributions);
+          currentStreak = streaks.currentStreak;
+          longestStreak = streaks.longestStreak;
+          applyGithubContributionData(gh, contributions, totalContributions);
+          gotLive = true;
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+
+    if (userResult.status === "fulfilled" && userResult.value.ok) {
+      try {
+        const userData = await userResult.value.json();
+        if (typeof userData.public_repos === "number") {
+          repositories = userData.public_repos;
+          gh.repositories = repositories;
+          gotLive = true;
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+
+    if (reposResult.status === "fulfilled" && reposResult.value.ok) {
+      try {
+        const repos = await reposResult.value.json();
         if (Array.isArray(repos)) {
-          totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+          starsEarned = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+          gh.starsEarned = starsEarned;
+          gotLive = true;
+        }
+      } catch {
+        // Ignore parse errors
+      }
+    }
+
+    if (gotLive) {
+      renderGithubMiniStats({
+        totalContributions,
+        repositories,
+        starsEarned,
+        currentStreak,
+        longestStreak,
+        isLive: true
+      });
+      if (cacheKey && contributions) {
+        try {
+          localStorage.setItem(
+            cacheKey,
+            JSON.stringify({
+              total: totalContributions,
+              repositories,
+              starsEarned,
+              currentStreak,
+              longestStreak,
+              contributions,
+              updatedAt: Date.now()
+            })
+          );
+        } catch {
+          // Ignore storage quota errors
         }
       }
-
-      const miniStats = [
-        `<div class="gh-mini-stat"><strong>${gh.totalContributions.toLocaleString()}</strong><span>Yearly Contributions</span></div>`,
-        `<div class="gh-mini-stat"><strong>${publicRepos}</strong><span>Public Repos (Live)</span></div>`,
-        `<div class="gh-mini-stat"><strong>${totalStars.toLocaleString()}</strong><span>Stars Earned</span></div>`
-      ];
-      const statsEl = $("#gh-mini-stats");
-      if (statsEl) statsEl.innerHTML = miniStats.join("");
-    } catch {
-      // Silently keep verified static defaults when offline or rate-limited
     }
   }
 

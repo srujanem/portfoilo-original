@@ -62,7 +62,7 @@ window.PORTFOLIO_DATA = {
       { label: "Years Coding", value: 3, suffix: "+" },
       { label: "Featured Projects", value: 2, suffix: "" },
       { label: "Core Skills", value: 11, suffix: "" },
-      { label: "GitHub Contributions", value: 423, suffix: "" }
+      { label: "GitHub Contributions", value: 454, suffix: "" }
     ],
     interests: [
       { icon: "🏃", label: "State-Level Long Jump" },
@@ -390,8 +390,8 @@ window.PORTFOLIO_DATA = {
     codingStats: {
       github: {
         username: "srujanem",
-        totalContributions: 423,
-        repositories: 7,
+        totalContributions: 454,
+        repositories: 9,
         starsEarned: 1
       },
       dsa: null
